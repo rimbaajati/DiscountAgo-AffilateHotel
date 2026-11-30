@@ -1,0 +1,233 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import 'tailwindcss';
+
+/* =========================================================================
+   Token desain: DESIGN.md bagian 2
+   Nama utility Tailwind:  accent, accent-text, ink, ink-muted, surface,
+   peach, mint, sky, lemon, line, navy, highlight, secondary, tertiary,
+   success, warning, focus
+   ========================================================================= */
+@theme {
+  --font-sans:
+    'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Warna */
+  --color-accent: #0f766e;
+  --color-accent-hover: #0e7e75;
+  --color-accent-pressed: #0b5f57;
+  --color-accent-text: #0f766e;
+  --color-secondary: #d97706;
+  --color-secondary-text: #b45309;
+  --color-tertiary: #38bdf8;
+  --color-highlight: #ffc93c;
+  --color-navy: #0b1f3a;
+  --color-ink: #1f2937;
+  --color-ink-muted: #4b5563;
+  --color-surface: #fff7ed;
+  --color-peach: #fff1e0;
+  --color-mint: #e6faf7;
+  --color-sky: #e8f6ff;
+  --color-lemon: #fff9db;
+  --color-line: #e2e8f0;
+  --color-success: #15803d;
+  --color-warning: #fef3c7;
+  --color-focus: #1d4ed8;
+
+  /* Bentuk */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --radius-xl: 24px;
+  --radius-arch-top: 999px;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-raised: 0 8px 24px rgba(15, 23, 42, 0.12);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Alias nama token DESIGN.md agar mudah dirujuk di CSS/JS */
+:root {
+  --color-text: #1f2937;
+  --color-text-muted: #4b5563;
+  --color-bg: #ffffff;
+  --color-border: #e2e8f0;
+  --gradient-hero: linear-gradient(160deg, #fff7ed 0%, #e6faf7 55%, #e8f6ff 100%);
+  --gradient-accent: linear-gradient(90deg, #0f766e 0%, #2dd4bf 100%);
+  --gradient-sea: linear-gradient(90deg, #0f766e 0%, #38bdf8 100%);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem; /* header sticky */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  /* Target sentuh minimum 44 px dan penanda interaksi */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  [role='button'],
+  [role='tab'],
+  [role='switch'] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Hanya jalan saat preferensi gerak dimatikan */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* =========================================================================
+   Skala tipografi: DESIGN.md 2.3 (mobile -> desktop)
+   ========================================================================= */
+@layer components {
+  .t-display {
+    font-size: 32px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .t-h2 {
+    font-size: 24px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .t-h3 {
+    font-size: 18px;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+  .t-body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .t-small {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .t-caption {
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .t-code {
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 1024px) {
+    .t-display {
+      font-size: 52px;
+    }
+    .t-h2 {
+      font-size: 36px;
+    }
+    .t-h3 {
+      font-size: 22px;
+    }
+    .t-body {
+      font-size: 17px;
+    }
+    .t-caption {
+      font-size: 13px;
+    }
+    .t-code {
+      font-size: 36px;
+    }
+  }
+}
+
+@layer utilities {
+  /* Kartu lengkung: atap setengah lingkaran, kaki 16 px (DESIGN-bookcabin 6.6) */
+  .rounded-arch {
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+  }
+  .fade-mask-b {
+    mask-image: linear-gradient(to bottom, #000 65%, transparent 100%);
+  }
+  .bg-hero {
+    background-image: var(--gradient-hero);
+  }
+  .bg-accent-gradient {
+    background-image: var(--gradient-accent);
+  }
+  .bg-sea-gradient {
+    background-image: var(--gradient-sea);
+  }
+  .measure {
+    max-width: 70ch;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* =========================================================================
+   Interaksi scroll: DESIGN.md bagian 15
+   ========================================================================= */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,410 @@
+{
+  "hero": {
+    "file": "Sunset, Kuta, Bali, Indonesia, 20220825 1755 0879.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sunset,_Kuta,_Bali,_Indonesia,_20220825_1755_0879.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Jakub Hałun"
+  },
+  "bali": {
+    "file": "Tanah-Lot Bali Indonesia Pura-Tanah-Lot-02.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tanah-Lot_Bali_Indonesia_Pura-Tanah-Lot-02.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "CEphoto, Uwe Aranas"
+  },
+  "yogyakarta": {
+    "file": "Malioboro Street, Yogyakarta.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Malioboro_Street,_Yogyakarta.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Gunawan Kartapranata"
+  },
+  "solo": {
+    "file": "Keraton Kasunanan Surakarta Hadiningrat.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Keraton_Kasunanan_Surakarta_Hadiningrat.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Jo Chryst"
+  },
+  "jakarta": {
+    "file": "Monas from Istiqlal.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Monas_from_Istiqlal.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Salmiah La Suma"
+  },
+  "bandung": {
+    "file": "Panorama Bandung di Pagi Hari.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Panorama_Bandung_di_Pagi_Hari.jpg",
+    "license": "CC BY 4.0",
+    "author": "Nananol"
+  },
+  "semarang": {
+    "file": "Kota Lama Semarang.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kota_Lama_Semarang.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Ivuvisual"
+  },
+  "banda-aceh": {
+    "file": "Banda Aceh, Banda Aceh City, Aceh, Indonesia - panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Banda_Aceh,_Banda_Aceh_City,_Aceh,_Indonesia_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "utama sport"
+  },
+  "medan": {
+    "file": "Great Mosque Medan Indonesia.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Great_Mosque_Medan_Indonesia.JPG",
+    "license": "CC BY-SA 4.0",
+    "author": "Mimihitam"
+  },
+  "bukittinggi": {
+    "file": "Daily Bukittinggi.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Daily_Bukittinggi.jpg",
+    "license": "Public domain",
+    "author": "No machine-readable author provided. Hanafiannoy assumed (based on copyright claims)."
+  },
+  "padang": {
+    "file": "Kota Padang Indah.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kota_Padang_Indah.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Zhilal Darma"
+  },
+  "pekanbaru": {
+    "file": "Kite flying in front of Masjid Agung An-Nur.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Kite_flying_in_front_of_Masjid_Agung_An-Nur.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "D.W. Fisher-Freberg"
+  },
+  "palembang": {
+    "file": "Ampera Bridge at Night, Palembang (cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ampera_Bridge_at_Night,_Palembang_(cropped).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Yogwi21"
+  },
+  "bandar-lampung": {
+    "file": "Bundaran Tugu Adipura Bandar Lampung.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Bundaran_Tugu_Adipura_Bandar_Lampung.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Sakurai Midori"
+  },
+  "batam": {
+    "file": "Batam, Indonesia, 2010-12-01, DD 02.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Batam,_Indonesia,_2010-12-01,_DD_02.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Diego Delso"
+  },
+  "bogor": {
+    "file": "Botanischer Garten in Bogor.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Botanischer_Garten_in_Bogor.jpg",
+    "license": "Public domain",
+    "author": "Talaborn"
+  },
+  "surabaya": {
+    "file": "Surabaya City Hall by Yamin Nathaniel.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Surabaya_City_Hall_by_Yamin_Nathaniel.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "consigliere ivan from Bontang, Indonesia"
+  },
+  "banjarmasin": {
+    "file": "Sungai Martapura di Banjarmasin.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sungai_Martapura_di_Banjarmasin.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Ilham Mufti Laksono"
+  },
+  "balikpapan": {
+    "file": "Air Mancur Taman Bekapai Balikpapan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Air_Mancur_Taman_Bekapai_Balikpapan.jpg",
+    "license": "Public domain",
+    "author": "Taken by Ngakan Kebo Maesa (www.pbase.com/kebo)"
+  },
+  "samarinda": {
+    "file": "Perahu melintasi sungai Mahakam Samarinda.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Perahu_melintasi_sungai_Mahakam_Samarinda.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Herusutimbul"
+  },
+  "makassar": {
+    "file": "Makassar, Makassar City, South Sulawesi, Indonesia - panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Makassar,_Makassar_City,_South_Sulawesi,_Indonesia_-_panoramio.jpg",
+    "license": "CC BY 3.0",
+    "author": "haeruddinz"
+  },
+  "manado": {
+    "file": "Manado bay Manado city.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Manado_bay_Manado_city.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Midori"
+  },
+  "palu": {
+    "file": "Teluk Palu, Sulawesi Tengah.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Teluk_Palu,_Sulawesi_Tengah.jpg",
+    "license": "CC BY 2.0",
+    "author": "a_rabin"
+  },
+  "kendari": {
+    "file": "Kendari Bay Bridge.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kendari_Bay_Bridge.jpg",
+    "license": "Public domain",
+    "author": "Government of Indonesia"
+  },
+  "ambon": {
+    "file": "Ambon City of Music.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ambon_City_of_Music.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Trifosa18"
+  },
+  "ternate": {
+    "file": "Ternate, Maluku Islands, Indonesia 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ternate,_Maluku_Islands,_Indonesia_2.jpg",
+    "license": "CC BY 2.0",
+    "author": "Eustaquio Santimano"
+  },
+  "raja-ampat": {
+    "file": "Piaynemo Island, Raja Ampat, West Papua, Indonesia.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Piaynemo_Island,_Raja_Ampat,_West_Papua,_Indonesia.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Irma Ade"
+  },
+  "malang": {
+    "file": "Malang, Malang City, East Java, Indonesia - panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Malang,_Malang_City,_East_Java,_Indonesia_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Supra Syitno"
+  },
+  "mataram": {
+    "file": "Malibu Beach, Lombok (2).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Malibu_Beach,_Lombok_(2).jpg",
+    "license": "Attribution",
+    "author": "Ezagren (bicara / talk)"
+  },
+  "labuan-bajo": {
+    "file": "Komodo Islands - view from Labuan Bajo.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Komodo_Islands_-_view_from_Labuan_Bajo.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Amelia Samulo"
+  },
+  "kupang": {
+    "file": "Kupang lighthouse and anchorage.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Kupang_lighthouse_and_anchorage.JPG",
+    "license": "Public domain",
+    "author": "en:User:Chrisdev"
+  },
+  "pontianak": {
+    "file": "Betang Pontianak.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Betang_Pontianak.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Antonsurya12"
+  },
+  "jayapura": {
+    "file": "Jayapura Bay - panoramio.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Jayapura_Bay_-_panoramio.jpg",
+    "license": "CC BY 3.0",
+    "author": "patargogo"
+  },
+  "belitung": {
+    "file": "Pantai Lalang Belitung Timur 01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pantai_Lalang_Belitung_Timur_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Raflinoer32"
+  },
+  "singapura": {
+    "file": "ArtScience Museum, Marina Bay Sands, Singapore.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ArtScience_Museum,_Marina_Bay_Sands,_Singapore.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Basile Morin"
+  },
+  "kuala-lumpur": {
+    "file": "Kuala Lumpur Malaysia Petronas-Twin-Towers-01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Petronas-Twin-Towers-01.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "CEphoto, Uwe Aranas"
+  },
+  "bangkok": {
+    "file": "Bangkok skytrain sunset.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bangkok_skytrain_sunset.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "User:Diliff"
+  },
+  "phuket": {
+    "file": "Banana beach Phuket 2017 - 03.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Banana_beach_Phuket_2017_-_03.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "This photo was taken by Anton Zelenov. Please credit this with : Photo : Anton Zelenov in the immediate vicinity of the image. If you use one of my photos, please email me (account needed) or leave me a short message on my discussion page. It would be greatly appreciated. Do not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain. If you would like special permission to use, license, or purchase the image please contact me to negotiate terms."
+  },
+  "ho-chi-minh": {
+    "file": "Río Saigón, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 29.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:R%C3%ADo_Saig%C3%B3n,_Ciudad_Ho_Chi_Minh,_Vietnam,_2013-08-14,_DD_29.JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Diego Delso"
+  },
+  "tokyo": {
+    "file": "Tokio skyline from Tokyo Metropolitan Government Building.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tokio_skyline_from_Tokyo_Metropolitan_Government_Building.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Max221B"
+  },
+  "kyoto": {
+    "file": "Founder's Hall gate of Higashi-Honganji Temple, with water reflection, Kyoto, Japan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Founder%27s_Hall_gate_of_Higashi-Honganji_Temple,_with_water_reflection,_Kyoto,_Japan.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Basile Morin"
+  },
+  "osaka": {
+    "file": "Osaka Umeda Sky Building Panoramablick 05.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Osaka_Umeda_Sky_Building_Panoramablick_05.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Zairon"
+  },
+  "seoul": {
+    "file": "Seoul Skyline from Namsan (6907572103).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Seoul_Skyline_from_Namsan_(6907572103).jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Jimmy McIntyre - Editor HDR One Magazine"
+  },
+  "taipei": {
+    "file": "Taipei city skyline, Taiwan (8641551589).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Taipei_city_skyline,_Taiwan_(8641551589).jpg",
+    "license": "CC BY 2.0",
+    "author": "Luke Ma from Taipei, Taiwan ROC"
+  },
+  "hong-kong": {
+    "file": "Hong Kong Skyline Restitch - Dec 2007.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Skyline_Restitch_-_Dec_2007.jpg",
+    "license": "CC BY 3.0",
+    "author": "Diliff"
+  },
+  "dubai": {
+    "file": "Skyline-Dubai-2010.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Skyline-Dubai-2010.jpg",
+    "license": "CC BY-SA 2.5",
+    "author": "Nepenthes"
+  },
+  "istanbul": {
+    "file": "Istanbul siluet.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Istanbul_siluet.jpg",
+    "license": "Public domain",
+    "author": "Sinoplu diyojen at Turkish Wikipedia"
+  },
+  "london": {
+    "file": "Big Ben at sunset - 2014-10-27 17-30.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Big_Ben_at_sunset_-_2014-10-27_17-30.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Colin"
+  },
+  "paris": {
+    "file": "Eiffel Tower and Pont Alexandre III at night.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg",
+    "license": "CC BY 2.0",
+    "author": "Getfunky Paris"
+  },
+  "roma": {
+    "file": "Colosseum in Rome, Italy - April 2007.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg",
+    "license": "CC BY-SA 2.5",
+    "author": "Diliff"
+  },
+  "venesia": {
+    "file": "Canal Grande Chiesa della Salute e Dogana dal ponte dell Accademia.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "This Photo was taken by Wolfgang Moroder. Feel free to use my photos, but please mention me as the author and send me a message. This image is not in the public domain. Please respect the copyright protection. It may only be used according to the rules mentioned here. This specifically excludes use in social media, if applicable terms of the licenses listed here are not appropriate. Please do not upload an updated image here without consultation with the Author. The author would like to make corrections only at his own source. This ensures that the changes are preserved.Please if you think that any changes should be required, please inform the author.Otherwise you can upload a new image with a new name. Please use one of the templates derivative or extract."
+  },
+  "barcelona": {
+    "file": "Sagrada Familia March 2015-10a.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sagrada_Familia_March_2015-10a.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Alvesgaspar"
+  },
+  "amsterdam": {
+    "file": "Prinsengracht Amsterdam.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Prinsengracht_Amsterdam.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Aforaseem"
+  },
+  "berlin": {
+    "file": "Brandenburg Gate Quadriga at Night.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Brandenburg_Gate_Quadriga_at_Night.jpg",
+    "license": "CC BY-SA 2.5",
+    "author": "א (Aleph) Creator: Johann Gottfried Schadow"
+  },
+  "praha": {
+    "file": "Prague skyline at dawn.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Prague_skyline_at_dawn.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Petar Milošević"
+  },
+  "athena": {
+    "file": "Parthenon - facade ouest.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Parthenon_-_facade_ouest.jpg",
+    "license": "CC BY 3.0",
+    "author": "Eusebius"
+  },
+  "santorini": {
+    "file": "Oia - Santorini - Greece - 16.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Oia_-_Santorini_-_Greece_-_16.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Norbert Nagel"
+  },
+  "new-york": {
+    "file": "Lower Manhattan, New York skyline from Liberty Island 2021.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Lower_Manhattan,_New_York_skyline_from_Liberty_Island_2021.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Percival Kestreltail"
+  },
+  "san-francisco": {
+    "file": "Golden Gate Bridge by night.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_by_night.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Image taken by Daniel Schwen"
+  },
+  "rio-de-janeiro": {
+    "file": "1 Forte de Copacabana 2014.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:1_Forte_de_Copacabana_2014.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Chensiyuan"
+  },
+  "mexico-city": {
+    "file": "Vista de la Plaza de la Constitución desde la extensión del paso peatonal de la CDMX.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vista_de_la_Plaza_de_la_Constituci%C3%B3n_desde_la_extensi%C3%B3n_del_paso_peatonal_de_la_CDMX.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "B.jars"
+  },
+  "kairo": {
+    "file": "All Gizah Pyramids.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg",
+    "license": "CC BY-SA 2.0",
+    "author": "Ricardo Liberato"
+  },
+  "marrakesh": {
+    "file": "Marrakesh medina (7).JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Marrakesh_medina_(7).JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Scailyna"
+  },
+  "cape-town": {
+    "file": "Cape Town (ZA), Table Mountain -- 2024 -- 2821.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Table_Mountain_--_2024_--_2821.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Dietmar Rabich"
+  },
+  "sydney": {
+    "file": "Sydney opera house side view.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Mfield, Matthew Field, http://www.photography.mattfield.com"
+  },
+  "melbourne": {
+    "file": "Melbourne skyline 2008.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Melbourne_skyline_2008.jpg",
+    "license": "CC BY 2.0",
+    "author": "Ari Bakker"
+  },
+  "auckland": {
+    "file": "Auckland Skyline as seen from Devonport 100128 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Auckland_Skyline_as_seen_from_Devonport_100128_2.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "DXR"
+  },
+  "hanoi": {
+    "file": "Hoan Kiem Lake - Hanoi, Vietnam - DSC03695.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Hoan_Kiem_Lake_-_Hanoi,_Vietnam_-_DSC03695.JPG",
+    "license": "CC0",
+    "author": "Daderot"
+  }
+}
