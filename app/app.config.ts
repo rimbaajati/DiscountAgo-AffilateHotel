@@ -7,14 +7,12 @@ export default defineAppConfig({
   },
 
   promo: {
-    // TODO: kode di bawah masih contoh. Ganti dengan kode final dari dashboard afiliasi.
     code: 'DISCOUNTAGO',
     summary: 'Potongan hingga 12% untuk pemesanan hotel pilihan di Indonesia dan mancanegara.',
     validFrom: '2026-11-01',
     validUntil: '2027-01-05',
     termsNote: 'Syarat & ketentuan berlaku di situs mitra.',
-    // TODO: ganti dengan tautan afiliasi final (deep link mitra).
-    baseUrl: 'https://example.com/affiliate',
+    baseUrl: 'https://ago-da.co/DISCOUNTAGO',
     cityParam: '',
   },
 
@@ -32,7 +30,8 @@ export default defineAppConfig({
   },
 
   hero: {
-    title: 'Hotel pilihan untuk liburan Anda',
+    title: 'Libur Akhir Tahun Nyaman,',
+    titleHighlight: 'Hotelnya Amankan Duluan',
     subtitle: 'Salin kode promo, pilih kota tujuan, lalu lanjutkan pemesanan di situs mitra.',
     image: {
       desktop: { src: '/img/hero-keraton-solo.jpg', width: 1600, height: 1200 },

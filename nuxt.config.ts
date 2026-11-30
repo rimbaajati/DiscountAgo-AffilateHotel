@@ -9,7 +9,16 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'id' },
       meta: [{ name: 'theme-color', content: '#ffffff' }],
-      link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
+      link: [
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        {
+          rel: 'preload',
+          as: 'font',
+          type: 'font/ttf',
+          href: '/fonts/jawa-palsu.ttf',
+          crossorigin: 'anonymous',
+        },
+      ],
     },
   },
 

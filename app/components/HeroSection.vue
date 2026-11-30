@@ -40,8 +40,11 @@ function go(event: MouseEvent, id: string, hash: string) {
     <div
       class="mx-auto flex min-h-[640px] max-w-[1200px] flex-col items-center px-4 pt-24 pb-16 text-center lg:min-h-[760px] lg:px-6 lg:pt-32"
     >
-      <h1 class="t-display measure text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)]">
-        {{ appConfig.hero.title }}
+      <h1 class="t-hero-jawa max-w-4xl text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]">
+        <span class="block">{{ appConfig.hero.title }}</span>
+        <span v-if="appConfig.hero.titleHighlight" class="mt-1 block text-highlight">
+          {{ appConfig.hero.titleHighlight }}
+        </span>
       </h1>
 
       <p class="t-body mt-4 max-w-xl text-white/90">
