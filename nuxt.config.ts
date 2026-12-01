@@ -1,5 +1,7 @@
 import tailwindcss from '@tailwindcss/vite'
 
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://discountago.tubatechno.web.id'
+
 export default defineNuxtConfig({
   modules: ['@nuxtjs/sitemap', '@nuxtjs/robots', '@nuxt/eslint'],
 
@@ -24,18 +26,16 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
-  // Nama komponen tanpa prefix folder (SiteHeader, bukan LayoutSiteHeader)
   components: [{ path: '~/components', pathPrefix: false }],
 
   site: {
-    url: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+    url: siteUrl,
     name: 'DISCOUNTAGO',
   },
 
   runtimeConfig: {
     public: {
-      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-      // Isi dengan domain skrip analitik (Plausible/Umami). Kosong = analitik nonaktif.
+      siteUrl,
       analyticsDomain: process.env.NUXT_PUBLIC_ANALYTICS_DOMAIN || '',
       analyticsSrc: process.env.NUXT_PUBLIC_ANALYTICS_SRC || '',
     },
@@ -58,7 +58,6 @@ export default defineNuxtConfig({
 
   eslint: {
     config: {
-      // Prettier yang mengatur format; ESLint fokus pada kebenaran kode.
       stylistic: false,
     },
   },
