@@ -3,6 +3,9 @@ import type { Tip } from '~/types'
 
 defineProps<{ tips: Tip[] }>()
 
+const panelRef = ref<HTMLElement | null>(null)
+const visible = useInViewReveal(panelRef, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' })
+
 const tipLabels: Record<string, string> = {
   'pesan-awal': 'Waktu Pesan',
   'fleksibel-tanggal': 'Pilih Tanggal',
@@ -17,7 +20,9 @@ function getTipLabel(id: string): string {
 
 <template>
   <div
-    class="relative overflow-hidden rounded-[24px] border border-[#134e4a]/40 bg-linear-to-br from-[#062328] via-[#0a363c] to-[#0f4c4c] p-4 shadow-raised sm:rounded-[28px] sm:p-6"
+    ref="panelRef"
+    class="relative overflow-hidden rounded-[24px] border border-[#134e4a]/40 bg-linear-to-br from-[#062328] via-[#0a363c] to-[#0f4c4c] p-4 shadow-raised transition-[translate,opacity] duration-800 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[translate,opacity] sm:rounded-[28px] sm:p-6"
+    :class="visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'"
   >
     <!-- Aksen cincin geometris di balik panel kaca gelap agar efek frosted tetap terlihat -->
     <div
@@ -33,7 +38,9 @@ function getTipLabel(id: string): string {
       <li
         v-for="(tip, i) in tips"
         :key="tip.id"
-        class="flex items-start gap-3.5 rounded-[18px] border border-white/20 bg-white/10 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-xl sm:p-4.5"
+        class="flex items-start gap-3.5 rounded-[18px] border border-white/20 bg-white/10 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-xl transition-[translate,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[translate,opacity] sm:p-4.5"
+        :class="visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'"
+        :style="{ transitionDelay: visible ? `${180 + i * 140}ms` : '0ms' }"
       >
         <span
           class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-white/15 text-[#5eead4] shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-md"
