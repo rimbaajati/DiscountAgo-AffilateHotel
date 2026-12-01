@@ -111,6 +111,7 @@ useHead({
             v-if="domesticDestinations.length > 0"
             :items="domesticDestinations"
             label="Destinasi pilihan di Indonesia"
+            scroll-direction="left"
           >
             <template #header>
               <h3 class="mb-3 text-[18px] font-bold text-navy lg:text-[20px]">
@@ -126,6 +127,7 @@ useHead({
             v-if="internationalDestinations.length > 0"
             :items="internationalDestinations"
             label="Destinasi pilihan mancanegara"
+            scroll-direction="right"
           >
             <template #header>
               <h3 class="mb-3 text-[18px] font-bold text-navy lg:text-[20px]">
@@ -148,7 +150,12 @@ useHead({
     <!-- Tiket pesawat pilihan -->
     <section id="tiket-pesawat" class="bg-white py-8 lg:py-10" aria-labelledby="tiket-title">
       <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
-        <ScrollCarousel :items="flights" item-width="lebar" label="Rute tiket pesawat pilihan">
+        <ScrollCarousel
+          :items="flights"
+          item-width="lebar"
+          label="Rute tiket pesawat pilihan"
+          scroll-direction="left"
+        >
           <template #header>
             <div class="mb-4 max-w-2xl">
               <h2 id="tiket-title" class="t-h2 text-navy">Tiket Pesawat Pilihan</h2>

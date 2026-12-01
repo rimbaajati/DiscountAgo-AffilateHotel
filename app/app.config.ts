@@ -47,7 +47,8 @@ export default defineAppConfig({
   ] as NavItem[],
 
   shortcuts: [
-    { id: 'destinasi', label: 'Destinasi', href: '#destinasi', icon: 'map-pin' },
+    { id: 'hotel', label: 'Hotel', href: '#destinasi', icon: 'hotel' },
+    { id: 'pesawat', label: 'Pesawat', href: '#tiket-pesawat', icon: 'plane' },
     { id: 'cara-pesan', label: 'Cara Pesan', href: '#cara-pesan', icon: 'list-checks' },
     { id: 'tips', label: 'Tips Hemat', href: '#tips', icon: 'piggy-bank' },
   ] as HeroShortcut[],

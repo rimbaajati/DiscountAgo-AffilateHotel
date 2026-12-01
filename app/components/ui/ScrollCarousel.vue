@@ -6,11 +6,13 @@ const props = withDefaults(
     itemWidth?: 'kartu' | 'tip' | 'lebar'
     loading?: boolean
     error?: string | null
+    scrollDirection?: 'left' | 'right'
   }>(),
   {
     itemWidth: 'kartu',
     loading: false,
     error: null,
+    scrollDirection: undefined,
   },
 )
 
@@ -22,7 +24,11 @@ defineSlots<{
 const track = ref<HTMLElement | null>(null)
 const atStart = ref(true)
 const atEnd = ref(false)
+const loopReady = ref(false)
+const loopPeriod = ref(0)
 const canScroll = computed(() => !atStart.value || !atEnd.value)
+
+const SCROLL_SPEED = 0.6
 
 let dragStartX = 0
 let dragStartScrollLeft = 0
@@ -30,6 +36,10 @@ let lastPointerX = 0
 let lastPointerTime = 0
 let velocity = 0
 let momentumRaf = 0
+let pageScrollRaf = 0
+let lastPageY = 0
+let smoothStepTimer: ReturnType<typeof setTimeout> | undefined
+let isSmoothStepping = false
 let isDragging = false
 let suppressClick = false
 
@@ -87,9 +97,6 @@ function onPointerUp() {
   if (Math.abs(velocity) > 0.6 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     momentumRaf = requestAnimationFrame(runMomentum)
   }
-  if (Math.abs(velocity) > 0.6 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    momentumRaf = requestAnimationFrame(runMomentum)
-  }
 }
 
 function onClickCapture(event: MouseEvent) {
@@ -121,20 +128,121 @@ const navButtonClass = computed(() => [
   props.itemWidth === 'kartu' ? 'top-[46%]' : 'top-1/2',
 ])
 
+function normalizeLoop(el: HTMLElement) {
+  const period = loopPeriod.value
+  if (!loopReady.value || period <= 0) return
+  const maxScroll = el.scrollWidth - el.clientWidth
+  if (el.scrollLeft <= 12) {
+    el.scrollLeft += period
+  } else if (el.scrollLeft >= maxScroll - 12) {
+    el.scrollLeft -= period
+  }
+}
+
 function update() {
   const el = track.value
   if (!el) return
+  if (loopReady.value && loopPeriod.value > 0) {
+    if (!isSmoothStepping) normalizeLoop(el)
+    atStart.value = false
+    atEnd.value = false
+    return
+  }
   atStart.value = el.scrollLeft <= 4
   atEnd.value = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4
+}
+
+function initCarousel() {
+  const el = track.value
+  if (!el) return
+  if (!props.scrollDirection || props.items.length === 0) {
+    loopReady.value = false
+    loopPeriod.value = 0
+    update()
+    return
+  }
+
+  // Ukur pada render tunggal terlebih dulu untuk memastikan daftar melampaui lebar wadah
+  loopReady.value = false
+  nextTick(() => {
+    const target = track.value
+    if (!target) return
+    if (target.scrollWidth <= target.clientWidth + 4) {
+      loopPeriod.value = 0
+      update()
+      return
+    }
+    loopReady.value = true
+    nextTick(() => {
+      const looped = track.value
+      if (!looped) return
+      const first = looped.children[0] as HTMLElement | undefined
+      const secondStart = looped.children[props.items.length] as HTMLElement | undefined
+      if (!first || !secondStart) return
+      const period = secondStart.offsetLeft - first.offsetLeft
+      if (period <= looped.clientWidth) {
+        loopReady.value = false
+        loopPeriod.value = 0
+        update()
+        return
+      }
+      loopPeriod.value = period
+      // Mulai tepat di awal salinan kedua agar kartu pertama tetap di tepi kiri dan kedua arah bebas bergerak
+      looped.scrollLeft = period
+      update()
+    })
+  })
+}
+
+function applyPageScroll() {
+  pageScrollRaf = 0
+  const el = track.value
+  const dir = props.scrollDirection
+  if (!el || !dir) return
+  const currentY = window.scrollY
+  const dy = currentY - lastPageY
+  lastPageY = currentY
+  if (dy === 0 || isDragging) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const rect = el.getBoundingClientRect()
+  if (rect.bottom <= 0 || rect.top >= window.innerHeight) return
+
+  stopMomentum()
+  isSmoothStepping = false
+  const sign = dir === 'left' ? 1 : -1
+  el.scrollLeft += dy * SCROLL_SPEED * sign
+  normalizeLoop(el)
+}
+
+function onPageScroll() {
+  if (!props.scrollDirection || pageScrollRaf) return
+  pageScrollRaf = requestAnimationFrame(applyPageScroll)
 }
 
 function step(direction: 1 | -1) {
   const el = track.value
   if (!el) return
   stopMomentum()
+  const distance = Math.round(el.clientWidth * 0.85)
+  if (loopReady.value && loopPeriod.value > 0) {
+    if (direction < 0 && el.scrollLeft < distance + 24) {
+      el.scrollLeft += loopPeriod.value
+    } else if (direction > 0 && el.scrollLeft + el.clientWidth + distance + 24 > el.scrollWidth) {
+      el.scrollLeft -= loopPeriod.value
+    }
+  }
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!reduced) {
+    isSmoothStepping = true
+    clearTimeout(smoothStepTimer)
+    smoothStepTimer = setTimeout(() => {
+      isSmoothStepping = false
+      if (track.value) normalizeLoop(track.value)
+    }, 500)
+  }
   el.scrollBy({
-    left: direction * Math.round(el.clientWidth * 0.85),
+    left: direction * distance,
     behavior: reduced ? 'auto' : 'smooth',
   })
 }
@@ -144,22 +252,37 @@ watch(
   () => {
     stopMomentum()
     if (track.value) track.value.scrollLeft = 0
-    nextTick(update)
+    initCarousel()
   },
 )
 
 onMounted(() => {
-  update()
+  lastPageY = window.scrollY
+  initCarousel()
   const el = track.value
   el?.addEventListener('scroll', update, { passive: true })
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null
   if (el && ro) ro.observe(el)
-  window.addEventListener('resize', update)
+  let lastWindowWidth = window.innerWidth
+  const onResize = () => {
+    const w = window.innerWidth
+    if (props.scrollDirection && w !== lastWindowWidth) {
+      lastWindowWidth = w
+      initCarousel()
+    } else {
+      update()
+    }
+  }
+  window.addEventListener('resize', onResize)
+  window.addEventListener('scroll', onPageScroll, { passive: true })
   onBeforeUnmount(() => {
     stopMomentum()
+    if (pageScrollRaf) cancelAnimationFrame(pageScrollRaf)
+    clearTimeout(smoothStepTimer)
     el?.removeEventListener('scroll', update)
     ro?.disconnect()
-    window.removeEventListener('resize', update)
+    window.removeEventListener('resize', onResize)
+    window.removeEventListener('scroll', onPageScroll)
   })
 })
 </script>
@@ -224,7 +347,8 @@ onMounted(() => {
 
       <ul
         ref="track"
-        class="no-scrollbar flex snap-none gap-3.5 overflow-x-auto overflow-y-hidden overscroll-x-contain py-1 will-change-scroll select-none [touch-action:pan-x_pan-y] [-webkit-overflow-scrolling:touch] lg:snap-x lg:snap-proximity"
+        class="no-scrollbar flex snap-none gap-3.5 overflow-x-auto overflow-y-hidden overscroll-x-contain py-1 will-change-scroll select-none [touch-action:pan-x_pan-y] [-webkit-overflow-scrolling:touch]"
+        :class="props.scrollDirection ? '' : 'lg:snap-x lg:snap-proximity'"
         :aria-label="props.label"
         :tabindex="canScroll ? 0 : undefined"
         @pointerdown="onPointerDown"
@@ -236,6 +360,17 @@ onMounted(() => {
         @keydown.left.prevent="step(-1)"
         @keydown.right.prevent="step(1)"
       >
+        <template v-if="loopReady">
+          <li
+            v-for="(item, index) in props.items"
+            :key="'clone-' + index"
+            aria-hidden="true"
+            class="shrink-0 snap-start"
+            :class="itemSizeClass"
+          >
+            <slot :item="item" :index="index" />
+          </li>
+        </template>
         <li
           v-for="(item, index) in props.items"
           :key="index"
