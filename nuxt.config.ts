@@ -29,7 +29,7 @@ export default defineNuxtConfig({
 
   site: {
     url: process.env.NUXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-    name: 'Afiliasi Hotel',
+    name: 'DISCOUNTAGO',
   },
 
   runtimeConfig: {

@@ -1,4 +1,4 @@
-# DESIGN.md: Website Afiliasi Hotel
+# DESIGN.md: Website DISCOUNTAGO
 
 > Dokumen desain untuk dikerjakan di **FigCraft** (lewat Antigravity + MCP) dan diimplementasikan di **Nuxt**.
 > Sumber kebenaran fungsi ada di `PRD.md`. Dokumen ini hanya mengatur **tampilan dan perilaku**.

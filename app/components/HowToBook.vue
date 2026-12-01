@@ -1,95 +1,103 @@
 <script setup lang="ts">
 import type { Step } from '~/types'
 
-defineProps<{ steps: Step[] }>()
+withDefaults(
+  defineProps<{
+    steps: Step[]
+    previewSrc?: string
+    previewAlt?: string
+    previewWidth?: number
+    previewHeight?: number
+  }>(),
+  {
+    previewSrc: '/img/hero-mobile-mockup.png',
+    previewAlt: 'Pratinjau Hero section DISCOUNTAGO di tampilan mobile',
+    previewWidth: 503,
+    previewHeight: 1024,
+  },
+)
 </script>
 
 <template>
-  <div class="relative">
-    <!-- Garis vertikal (mobile) -->
+  <div
+    class="relative overflow-hidden rounded-[28px] border border-sky/80 bg-linear-to-br from-[#8ec5e8]/65 via-[#e8f6ff]/85 to-[#f5d39f]/65 p-5 shadow-raised lg:p-8 xl:p-10"
+  >
+    <!-- Lengkung geometris tipis bergaya banner perjalanan -->
     <div
-      class="absolute top-6 bottom-6 left-6 w-0.5 -translate-x-1/2 bg-line lg:hidden"
+      class="pointer-events-none absolute -top-24 -left-24 size-80 rounded-full border border-white/45 bg-white/20"
       aria-hidden="true"
-    >
-      <div class="step-line-v h-full w-full origin-top bg-sea-gradient" />
-    </div>
-
-    <!-- Garis horizontal (desktop) -->
+    />
     <div
-      class="absolute top-6 right-[12.5%] left-[12.5%] hidden h-0.5 bg-line lg:block"
+      class="pointer-events-none absolute -right-16 -bottom-28 size-96 rounded-full border border-white/50 bg-white/15"
       aria-hidden="true"
-    >
-      <div class="step-line-h h-full w-full origin-left bg-sea-gradient" />
-    </div>
+    />
 
-    <ol class="relative grid gap-6 lg:grid-cols-4 lg:gap-6">
-      <li
-        v-for="(step, i) in steps"
-        :key="step.order"
-        data-reveal
-        :style="{ '--reveal-delay': i * 70 + 'ms' }"
-        class="flex items-start gap-4 lg:flex-col lg:items-center lg:text-center"
-      >
-        <span
-          class="t-h3 flex size-12 shrink-0 items-center justify-center rounded-full bg-accent text-white shadow-card ring-4 ring-sky"
-          >{{ step.order }}</span
-        >
-        <div class="pt-1 lg:pt-0">
-          <h3 class="t-h3">{{ step.title }}</h3>
-          <p class="t-small mt-1 text-ink-muted">{{ step.description }}</p>
+    <div
+      class="relative grid items-center gap-7 lg:grid-cols-[245px_minmax(0,1fr)] lg:gap-9 xl:grid-cols-[260px_minmax(0,1fr)]"
+    >
+      <!-- Mockup HP beranimasi menampilkan Hero versi mobile -->
+      <div class="mx-auto w-[210px] sm:w-[235px] lg:w-full">
+        <div class="phone-float">
+          <img
+            :src="previewSrc"
+            :alt="previewAlt"
+            :width="previewWidth"
+            :height="previewHeight"
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full drop-shadow-[0_24px_38px_rgba(11,31,58,0.28)] transition-transform duration-300 hover:scale-[1.02]"
+          />
         </div>
-      </li>
-    </ol>
+      </div>
+
+      <!-- Kotak glassmorphism menampung judul & 4 langkah -->
+      <div
+        class="rounded-[22px] border border-white/85 bg-white/65 p-5 shadow-[0_12px_36px_rgba(11,31,58,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl sm:p-6 lg:p-7"
+      >
+        <slot name="header" />
+
+        <ol class="mt-5 grid gap-3.5 sm:grid-cols-2 lg:gap-4">
+          <li
+            v-for="(step, i) in steps"
+            :key="step.order"
+            data-reveal
+            :style="{ '--reveal-delay': i * 70 + 'ms' }"
+            class="rounded-[16px] border border-white/85 bg-white/75 p-4 shadow-[0_4px_16px_rgba(11,31,58,0.05),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/90"
+          >
+            <div class="flex items-center gap-3">
+              <span
+                class="t-body flex size-10 shrink-0 items-center justify-center rounded-full bg-accent font-extrabold text-white shadow-card ring-4 ring-white/85"
+              >
+                {{ step.order }}
+              </span>
+              <h3 class="t-body font-bold text-navy">{{ step.title }}</h3>
+            </div>
+            <p class="t-small mt-2.5 text-ink-muted">{{ step.description }}</p>
+          </li>
+        </ol>
+      </div>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.step-line-v,
-.step-line-h {
-  transform: scaleY(0);
-  transform: scaleX(0);
-}
+@media (prefers-reduced-motion: no-preference) {
+  .phone-float {
+    animation: phone-float 5.2s ease-in-out infinite;
+  }
 
-/* Peningkatan bertahap: garis terisi mengikuti scroll seksi */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .step-line-v {
-      animation: fill-y linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 45%;
-    }
-    .step-line-h {
-      animation: fill-x linear both;
-      animation-timeline: view();
-      animation-range: entry 10% cover 45%;
-    }
+  .phone-float:hover {
+    animation-play-state: paused;
   }
 }
 
-@supports not (animation-timeline: view()) {
-  .step-line-v {
-    transform: scaleY(1);
+@keyframes phone-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
   }
-  .step-line-h {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes fill-y {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-@keyframes fill-x {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
+  50% {
+    transform: translateY(-8px) rotate(0.6deg);
   }
 }
 </style>

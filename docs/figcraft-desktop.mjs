@@ -133,7 +133,7 @@ const hero = fr(
     el('blob-1', 1050, -120, 420, 420, '#FFF9DB', { opacity: 0.75 }),
     el('blob-2', 760, 380, 260, 260, '#E6FAF7', { opacity: 0.9 }),
     r('logo-mark', P, 28, 34, 34, C.accent, 8),
-    t('logo', 'AfiliasiHotel', 140, 34, 220, 18, 700, C.ink),
+    t('logo', 'DISCOUNTAGO', 140, 34, 220, 18, 700, C.ink),
     t('nav-1', 'Destinasi', 560, 38, 96, 15, 600, C.ink),
     t('nav-2', 'Cara Pesan', 672, 38, 110, 15, 600, C.ink),
     t('nav-3', 'Tips', 798, 38, 50, 15, 600, C.ink),
@@ -414,7 +414,7 @@ const cta = fr('07 · CTA Penutup', 0, 3452, DW, 300, C.navy, [
 
 const footer = fr('08 · Footer', 0, 3752, DW, 340, C.navy, [
   r('f-logo-mark', P, 48, 34, 34, C.accent, 8),
-  t('f-logo', 'AfiliasiHotel', 140, 54, 240, 18, 700, C.white),
+  t('f-logo', 'DISCOUNTAGO', 140, 54, 240, 18, 700, C.white),
   t(
     'f-desc',
     'Rekomendasi kota dan hotel untuk liburan Anda. Transaksi sepenuhnya dilakukan di situs mitra.',
@@ -463,16 +463,7 @@ const footer = fr('08 · Footer', 0, 3752, DW, 340, C.navy, [
   ),
   t('f-email', 'halo@contoh-domain.com', 1020, 150, 240, 14, 500, '#B8C2D0', { lh: 22 }),
   r('f-line', P, 268, CW, 1, '#22374F'),
-  t(
-    'f-copy',
-    '© 2026 AfiliasiHotel. Semua merek milik pemiliknya.',
-    P,
-    284,
-    500,
-    12,
-    500,
-    '#8FA0B8',
-  ),
+  t('f-copy', '© 2026 DISCOUNTAGO. Semua merek milik pemiliknya.', P, 284, 500, 12, 500, '#8FA0B8'),
   t(
     'f-note',
     'Harga dan ketersediaan dapat berubah sewaktu-waktu.',

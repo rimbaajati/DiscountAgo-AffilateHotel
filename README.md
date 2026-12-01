@@ -1,4 +1,4 @@
-# Afiliasi Hotel
+# DISCOUNTAGO
 
 Landing page afiliasi hotel berbahasa Indonesia. Nuxt 4 + TypeScript + Tailwind CSS,
 dirender sebagai situs statis (prerender). Mengikuti `PRD.md` (kebutuhan) dan `DESIGN.md`

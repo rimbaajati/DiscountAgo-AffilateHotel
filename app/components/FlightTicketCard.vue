@@ -1,0 +1,62 @@
+<script setup lang="ts">
+import type { FlightRoute } from '~/types'
+
+const props = defineProps<{ route: FlightRoute }>()
+
+const { promo } = useAffiliateUrl()
+const { trackAffiliateClick } = useTrack()
+
+const href = computed(() => promo.baseUrl)
+const routeTitle = computed(() => `${props.route.origin} ke ${props.route.destination}`)
+
+function onBookClick() {
+  trackAffiliateClick('kartu', props.route.slug, 'Pesan tiket pesawat ' + routeTitle.value)
+}
+</script>
+
+<template>
+  <article
+    class="group flex h-full flex-col overflow-hidden rounded-lg border border-line/80 bg-white shadow-card transition-shadow duration-200 hover:shadow-raised"
+  >
+    <div class="aspect-16/10 w-full overflow-hidden bg-surface">
+      <img
+        :src="route.image.src"
+        :alt="route.image.alt"
+        :width="route.image.width"
+        :height="route.image.height"
+        loading="lazy"
+        decoding="async"
+        referrerpolicy="no-referrer"
+        class="size-full object-cover transition-transform duration-250 ease-out group-hover:scale-105"
+      />
+    </div>
+
+    <div class="flex flex-1 flex-col p-4">
+      <p class="text-[12px] font-medium text-ink-muted">{{ route.country }}</p>
+      <h3 class="mt-0.5 text-[17px] font-bold leading-snug text-navy lg:text-[18px]">
+        {{ routeTitle }}
+      </h3>
+      <p class="mt-1 text-[13px] text-ink-muted">{{ route.subtitle }}</p>
+
+      <div class="mt-auto flex items-end justify-between gap-3 pt-4">
+        <div class="min-w-0">
+          <span class="block text-[11px] font-medium text-ink-muted">Cek tarif tiket</span>
+          <span class="block truncate text-[14px] font-bold text-[#c2410c]">
+            Promo {{ promo.code }}
+          </span>
+        </div>
+
+        <a
+          :href="href"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          :aria-label="'Pesan tiket pesawat ' + routeTitle + ' di situs mitra'"
+          class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-pill bg-[#4B9892] px-5 text-[14px] font-bold text-white transition-colors duration-150 hover:bg-[#9a3412] active:bg-[#7c2d12]"
+          @click="onBookClick"
+        >
+          Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </article>
+</template>

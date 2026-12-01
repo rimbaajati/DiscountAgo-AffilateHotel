@@ -1,32 +1,118 @@
 <script setup lang="ts">
-const appConfig = useAppConfig()
-const { buildAffiliateUrl } = useAffiliateUrl()
-const { trackAffiliateClick } = useTrack()
+const { promo, buildAffiliateUrl } = useAffiliateUrl()
+const { trackAffiliateClick, trackPromoCopy } = useTrack()
 
-const href = buildAffiliateUrl()
+const copied = ref(false)
+let copyTimeout: ReturnType<typeof setTimeout> | undefined
+
+onBeforeUnmount(() => {
+  clearTimeout(copyTimeout)
+})
+
+const href = computed(() => buildAffiliateUrl())
+
+async function copyCode() {
+  try {
+    await navigator.clipboard.writeText(promo.code)
+  } catch {
+    const el = document.createElement('textarea')
+    el.value = promo.code
+    el.setAttribute('readonly', '')
+    el.style.position = 'absolute'
+    el.style.left = '-9999px'
+    document.body.appendChild(el)
+    el.select()
+    document.execCommand('copy')
+    document.body.removeChild(el)
+  }
+  copied.value = true
+  trackPromoCopy(promo.code, 'closing')
+  clearTimeout(copyTimeout)
+  copyTimeout = setTimeout(() => (copied.value = false), 2000)
+}
 </script>
 
 <template>
-  <section class="mx-auto max-w-[1200px] px-4 lg:px-6" aria-labelledby="cta-title">
-    <div class="overflow-hidden rounded-[24px] bg-navy px-6 py-12 text-center lg:px-12 lg:py-16">
-      <h2 id="cta-title" class="t-h2 mx-auto max-w-2xl text-white">
-        Siap cari hotel untuk liburan Anda?
+  <section
+    class="relative isolate overflow-hidden py-16 text-center lg:py-24"
+    aria-labelledby="cta-title"
+  >
+    <img
+      src="/img/nusapenida.jpg"
+      alt="Pemandangan tebing dan pantai berair biru di Nusa Penida, Bali"
+      width="6000"
+      height="4000"
+      loading="lazy"
+      decoding="async"
+      class="absolute inset-0 -z-20 size-full object-cover object-center"
+    />
+
+    <!-- Overlay gelap agar teks putih dan aksen emas tampil kontras di atas foto -->
+    <div
+      class="absolute inset-0 -z-10 bg-linear-to-b from-[#041b1a]/80 via-[#072322]/75 to-[#061c2c]/85"
+      aria-hidden="true"
+    />
+
+    <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
+      <h2
+        id="cta-title"
+        class="mx-auto max-w-3xl text-[28px] leading-tight font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-[34px] lg:text-[40px]"
+      >
+        Siap Berangkat?
+        <span class="font-['Jawa_Palsu',sans-serif] font-normal tracking-wide text-[#ecc064]">
+          Jangan Lupa Kodenya.
+        </span>
       </h2>
-      <p class="t-body mx-auto mt-3 max-w-xl text-white/80">
-        Salin kode <strong class="tracking-[0.1em]">{{ appConfig.promo.code }}</strong>, lalu lanjut
-        ke situs mitra. {{ appConfig.promo.termsNote }}
+
+      <p class="t-body mx-auto mt-3.5 max-w-xl text-white/85">
+        Salin kode promo ini, buka situs mitra, dan amankan hotel liburan Natal &amp; Tahun Baru
+        Anda hari ini juga. {{ promo.termsNote }}
       </p>
 
-      <div class="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <span class="t-h3 rounded-pill bg-white/10 px-5 py-2.5 tracking-[0.12em] text-highlight">
-          {{ appConfig.promo.code }}
-        </span>
-        <AffiliateLink
+      <!-- Kotak kode promo dengan border garis putus-putus emas seperti referensi -->
+      <div class="mt-7 flex justify-center">
+        <div
+          class="inline-flex flex-wrap items-center justify-center gap-4 rounded-[16px] border border-dashed border-[#ecc064]/55 bg-[#071f1d]/55 px-5 py-3.5 shadow-[0_12px_32px_rgba(0,0,0,0.28)] backdrop-blur-md sm:gap-6 sm:px-7 sm:py-4"
+        >
+          <span
+            class="text-[22px] font-extrabold tracking-[0.14em] text-white tabular-nums uppercase sm:text-[26px]"
+          >
+            {{ promo.code }}
+          </span>
+
+          <button
+            type="button"
+            class="t-small inline-flex min-h-11 items-center gap-2 rounded-pill px-5 font-bold shadow-card transition-colors duration-150"
+            :class="
+              copied ? 'bg-mint text-accent-text' : 'bg-[#e5b04b] text-navy hover:bg-[#f0be5b]'
+            "
+            :aria-label="copied ? 'Kode promo tersalin' : 'Salin kode promo ' + promo.code"
+            @click="copyCode"
+          >
+            <AppIcon :name="copied ? 'check' : 'copy'" :size="16" :stroke-width="2.25" />
+            {{ copied ? 'Tersalin' : 'Salin Kode' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Dua tombol aksi di bawah kotak kode -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+        <a
           :href="href"
-          label="Cari Hotel di Situs Mitra"
-          placement="closing"
-          @click="trackAffiliateClick('closing', 'semua', 'Cari Hotel di Situs Mitra')"
-        />
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          class="t-small inline-flex min-h-11 items-center justify-center gap-2 rounded-pill bg-[#e5b04b] px-6 font-bold text-navy shadow-card transition-colors duration-150 hover:bg-[#f0be5b]"
+          @click="trackAffiliateClick('closing', 'semua', 'Pesan Hotel di Situs Mitra')"
+        >
+          Pesan Hotel di Situs Mitra
+        </a>
+
+        <a
+          href="#destinasi"
+          class="t-small inline-flex min-h-11 items-center justify-center rounded-pill border border-white/35 bg-white/5 px-6 font-semibold text-white backdrop-blur-sm transition-colors duration-150 hover:border-white/70 hover:bg-white/15"
+        >
+          Lihat Destinasi Lagi
+        </a>
       </div>
     </div>
   </section>

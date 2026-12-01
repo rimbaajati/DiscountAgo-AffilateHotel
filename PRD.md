@@ -1,8 +1,8 @@
-# PRD: Website Afiliasi Hotel (Nuxt)
+# PRD: Website DISCOUNTAGO (Nuxt)
 
 |                      |                                          |
 | -------------------- | ---------------------------------------- |
-| **Nama proyek**      | Website Afiliasi Hotel (nama final: TBD) |
+| **Nama proyek**      | Website DISCOUNTAGO (nama final: TBD)    |
 | **Versi dokumen**    | 1.0 (Draft)                              |
 | **Tanggal**          | 30 November 2026                         |
 | **Status**           | Siap dikerjakan (MVP)                    |

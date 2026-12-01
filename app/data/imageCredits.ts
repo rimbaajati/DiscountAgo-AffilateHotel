@@ -8,8 +8,8 @@ export interface ImageCredit {
 }
 
 /**
- * Foto dari Wikimedia Commons. Semua gambar diperkecil (hero 1800 px, kartu 800 px)
- * dan dikompresi ulang; tidak dipangkas dan tidak diubah warnanya.
+ * Foto dari Wikimedia Commons. Semua gambar diperkecil (hero 1800 px, kartu maks 800 px)
+ * dan dikompresi ulang; tanpa perubahan warna.
  */
 export const imageCredits: ImageCredit[] = [
   {
@@ -22,15 +22,6 @@ export const imageCredits: ImageCredit[] = [
     modification: 'Diperkecil, dipotong menjadi 4:5 untuk versi mobile, dan dikompresi ulang.',
   },
   {
-    slot: 'bali',
-    subject: 'Tanah-Lot Bali Indonesia Pura-Tanah-Lot-02.jpg',
-    author: 'CEphoto, Uwe Aranas',
-    license: 'CC BY-SA 3.0',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Tanah-Lot_Bali_Indonesia_Pura-Tanah-Lot-02.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
-  },
-  {
     slot: 'hero',
     subject: 'Sunset, Kuta, Bali, Indonesia, 20220825 1755 0879.jpg',
     author: 'Jakub Hałun',
@@ -40,12 +31,74 @@ export const imageCredits: ImageCredit[] = [
     modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
   },
   {
+    slot: 'bali',
+    subject: 'Pura Ulun Danu Beratan, Bali',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl:
+      'https://image.jimcdn.com/app/cms/image/transf/dimension=682x2048:format=jpg/path/s9524a0afdc5b40b0/image/iabf483a62d2988e2/version/1739006929/image.jpg',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
+  },
+  {
+    slot: 'landmark-pantai-seminyak',
+    subject: 'Pantai Seminyak saat senja',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl: 'https://i.pinimg.com/1200x/58/20/02/58200208c7315bb4b6f0a84624ae2931.jpg',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
+  },
+  {
+    slot: 'landmark-ubud',
+    subject: 'Terasering sawah Tegallalang, Ubud',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl:
+      'https://finnsbeachclub.com/wp-content/uploads/2024/07/aerial-drone-view-of-tegallalang-rice-fields-terra-2024-08-07-19-17-53-utc-1-scaled.jpg',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
+  },
+  {
+    slot: 'landmark-tanah-lot',
+    subject: 'Pura Tanah Lot, Bali',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl:
+      'https://res.klook.com/image/upload/fl_lossy.progressive,w_1200,h_630,c_fill,q_85/Tanah_Lot_a8qyod.jpg',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
+  },
+  {
     slot: 'yogyakarta',
-    subject: 'Malioboro Street, Yogyakarta.JPG',
-    author: 'Gunawan Kartapranata',
+    subject: 'Yogyakarta Indonesia Tugu-Yogyakarta-01.jpg',
+    author: 'CEphoto, Uwe Aranas',
     license: 'CC BY-SA 3.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Malioboro_Street,_Yogyakarta.JPG',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Yogyakarta_Indonesia_Tugu-Yogyakarta-01.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
+  },
+  {
+    slot: 'landmark-keraton-yogyakarta',
+    subject: 'Keraton Ngayogyakarta Hadiningrat',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl: 'https://i.pinimg.com/1200x/fd/ad/08/fdad08871e046ede0c33bb1478f5b127.jpg',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
+  },
+  {
+    slot: 'landmark-malioboro',
+    subject: 'Jalan Malioboro, Yogyakarta',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl: 'https://www.yogyes.com/id/yogyakarta-tourism-object/other/malioboro/1.jpg',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
+  },
+  {
+    slot: 'landmark-candi-prambanan',
+    subject: 'Candi Prambanan, Yogyakarta',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl:
+      'https://www.hotelmurah.com/ceritawisata/wp-content/uploads/2018/10/Keindahan-Candi-Prambanan-1024x559.png',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
   },
   {
     slot: 'solo',
@@ -57,37 +110,81 @@ export const imageCredits: ImageCredit[] = [
     modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
   },
   {
+    slot: 'landmark-pasar-gede',
+    subject: 'Pasar Gede Hardjonagoro, Surakarta',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl: 'https://i.pinimg.com/1200x/34/fc/8a/34fc8a0d2cbb464bc3e0488afb1bc338.jpg',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
+  },
+  {
+    slot: 'landmark-kampung-batik-solo',
+    subject: 'Kampung Batik Kauman, Surakarta',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl: 'https://i.pinimg.com/1200x/8c/f3/a2/8cf3a2eeb491f68e233b2db83e4f5d41.jpg',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
+  },
+  {
     slot: 'jakarta',
-    subject: 'Monas from Istiqlal.jpg',
-    author: 'Salmiah La Suma',
-    license: 'CC BY-SA 4.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Monas_from_Istiqlal.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Jakarta Panorama.jpg',
+    author: 'Gunawan Kartapranata',
+    license: 'CC BY-SA 3.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jakarta_Panorama.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
+  },
+  {
+    slot: 'landmark-monas',
+    subject: 'Monumen Nasional (Monas), Jakarta',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl: 'https://i.pinimg.com/1200x/a5/75/b3/a575b333ba3e1f67e7fff2b77cbe1c9f.jpg',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
+  },
+  {
+    slot: 'landmark-scbd',
+    subject: 'SCBD Jakarta',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPHx0JkHMGc5eiyDeDvCSkF_0EagMgQ4ZPXSB1ByTY6A&s=10',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
+  },
+  {
+    slot: 'landmark-kota-tua-jakarta',
+    subject: 'Kota Tua Jakarta',
+    author: 'Pilihan pengguna',
+    license: 'Tautan referensi pengguna (verifikasi hak cipta sebelum rilis publik)',
+    sourceUrl: 'https://i.pinimg.com/1200x/35/b2/10/35b210f02052cd49492319f2496fed1e.jpg',
+    modification: 'Ditautkan langsung ke URL sumber referensi pengguna.',
   },
   {
     slot: 'bandung',
-    subject: 'Panorama Bandung di Pagi Hari.jpg',
-    author: 'Nananol',
-    license: 'CC BY 4.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Panorama_Bandung_di_Pagi_Hari.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Gedung Sate Oktober 2024 - Rahmatdenas.jpg',
+    author: 'Rahmatdenas',
+    license: 'CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Gedung_Sate_Oktober_2024_-_Rahmatdenas.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'semarang',
-    subject: 'Kota Lama Semarang.jpg',
-    author: 'Ivuvisual',
+    subject: 'Lawang sewu semarang.jpg',
+    author: 'Galuhranitiara',
     license: 'CC BY-SA 4.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kota_Lama_Semarang.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Lawang_sewu_semarang.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'banda-aceh',
-    subject: 'Banda Aceh, Banda Aceh City, Aceh, Indonesia - panoramio.jpg',
-    author: 'utama sport',
+    subject: 'Meuseujid Raya Baiturrahman .jpg',
+    author: 'Si_Gam',
     license: 'CC BY-SA 3.0',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Banda_Aceh,_Banda_Aceh_City,_Aceh,_Indonesia_-_panoramio.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Meuseujid_Raya_Baiturrahman_.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'medan',
@@ -115,12 +212,12 @@ export const imageCredits: ImageCredit[] = [
   },
   {
     slot: 'pekanbaru',
-    subject: 'Kite flying in front of Masjid Agung An-Nur.JPG',
-    author: 'D.W. Fisher-Freberg',
-    license: 'CC BY-SA 3.0',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Kite_flying_in_front_of_Masjid_Agung_An-Nur.JPG',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Masjid Raya Pekanbaru (4).jpg',
+    author: 'DinaMardiati',
+    license: 'CC BY 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Masjid_Raya_Pekanbaru_(4).jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'palembang',
@@ -141,11 +238,13 @@ export const imageCredits: ImageCredit[] = [
   },
   {
     slot: 'batam',
-    subject: 'Batam, Indonesia, 2010-12-01, DD 02.JPG',
-    author: 'Diego Delso',
-    license: 'CC BY-SA 3.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Batam,_Indonesia,_2010-12-01,_DD_02.JPG',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Jembatan Tengku Fisabilillah (jembatan I).jpg',
+    author: 'toffeespin from Singapore, Singapore',
+    license: 'CC BY 2.0',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Jembatan_Tengku_Fisabilillah_(jembatan_I).jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'bogor',
@@ -161,47 +260,6 @@ export const imageCredits: ImageCredit[] = [
     author: 'consigliere ivan from Bontang, Indonesia',
     license: 'CC BY-SA 2.0',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Surabaya_City_Hall_by_Yamin_Nathaniel.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
-  },
-  {
-    slot: 'malang',
-    subject: 'Malang, Malang City, East Java, Indonesia - panoramio.jpg',
-    author: 'Supra Syitno',
-    license: 'CC BY-SA 3.0',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Malang,_Malang_City,_East_Java,_Indonesia_-_panoramio.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
-  },
-  {
-    slot: 'mataram',
-    subject: 'Malibu Beach, Lombok (2).jpg',
-    author: 'Ezagren (bicara / talk)',
-    license: 'Attribution',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Malibu_Beach,_Lombok_(2).jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
-  },
-  {
-    slot: 'labuan-bajo',
-    subject: 'Komodo Islands - view from Labuan Bajo.jpg',
-    author: 'Amelia Samulo',
-    license: 'CC BY-SA 3.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Komodo_Islands_-_view_from_Labuan_Bajo.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
-  },
-  {
-    slot: 'kupang',
-    subject: 'Kupang lighthouse and anchorage.JPG',
-    author: 'en:User:Chrisdev',
-    license: 'Public domain',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kupang_lighthouse_and_anchorage.JPG',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
-  },
-  {
-    slot: 'pontianak',
-    subject: 'Betang Pontianak.jpg',
-    author: 'Antonsurya12',
-    license: 'CC BY-SA 4.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Betang_Pontianak.jpg',
     modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
   },
   {
@@ -222,29 +280,30 @@ export const imageCredits: ImageCredit[] = [
   },
   {
     slot: 'samarinda',
-    subject: 'Perahu melintasi sungai Mahakam Samarinda.jpg',
-    author: 'Herusutimbul',
+    subject: 'Samarinda Islamic Center Mosque (2).jpg',
+    author: 'Sri Wahyuni Nur Indah Sari',
     license: 'CC BY-SA 4.0',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Perahu_melintasi_sungai_Mahakam_Samarinda.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Samarinda_Islamic_Center_Mosque_(2).jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'makassar',
-    subject: 'Makassar, Makassar City, South Sulawesi, Indonesia - panoramio.jpg',
-    author: 'haeruddinz',
-    license: 'CC BY 3.0',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Makassar,_Makassar_City,_South_Sulawesi,_Indonesia_-_panoramio.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Makassar 2022 Bennylin 73.jpg',
+    author: 'Bennylin',
+    license: 'CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Makassar_2022_Bennylin_73.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'manado',
-    subject: 'Manado bay Manado city.JPG',
-    author: 'Midori',
-    license: 'CC BY-SA 3.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Manado_bay_Manado_city.JPG',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Bunaken.jpg',
+    author: 'User:Borgx',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Bunaken.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'palu',
@@ -288,6 +347,50 @@ export const imageCredits: ImageCredit[] = [
     modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
   },
   {
+    slot: 'malang',
+    subject: 'Malang - Kampung Warna-Warni Jodipan - Dec 2024.jpg',
+    author: 'Dominic Nelson',
+    license: 'CC BY-SA 4.0',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Malang_-_Kampung_Warna-Warni_Jodipan_-_Dec_2024.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
+  },
+  {
+    slot: 'mataram',
+    subject: 'Malibu Beach, Lombok (2).jpg',
+    author: 'Ezagren (bicara / talk)',
+    license: 'Attribution',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Malibu_Beach,_Lombok_(2).jpg',
+    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+  },
+  {
+    slot: 'labuan-bajo',
+    subject: 'Padar Island, Komodo National Park, Indonesia, 20250822 0929 2659.jpg',
+    author: 'Jakub Hałun',
+    license: 'CC BY 4.0',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Padar_Island,_Komodo_National_Park,_Indonesia,_20250822_0929_2659.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
+  },
+  {
+    slot: 'kupang',
+    subject: 'Kupang lighthouse and anchorage.JPG',
+    author: 'en:User:Chrisdev',
+    license: 'Public domain',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kupang_lighthouse_and_anchorage.JPG',
+    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+  },
+  {
+    slot: 'pontianak',
+    subject: 'Betang Pontianak.jpg',
+    author: 'Antonsurya12',
+    license: 'CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Betang_Pontianak.jpg',
+    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+  },
+  {
     slot: 'jayapura',
     subject: 'Jayapura Bay - panoramio.jpg',
     author: 'patargogo',
@@ -297,11 +400,12 @@ export const imageCredits: ImageCredit[] = [
   },
   {
     slot: 'belitung',
-    subject: 'Pantai Lalang Belitung Timur 01.jpg',
+    subject: 'Pantai Tanjung Tinggi Belitung 02.jpg',
     author: 'Raflinoer32',
     license: 'CC BY-SA 4.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pantai_Lalang_Belitung_Timur_01.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pantai_Tanjung_Tinggi_Belitung_02.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'singapura',
@@ -314,12 +418,12 @@ export const imageCredits: ImageCredit[] = [
   },
   {
     slot: 'kuala-lumpur',
-    subject: 'Kuala Lumpur Malaysia Petronas-Twin-Towers-01.jpg',
-    author: 'CEphoto, Uwe Aranas',
-    license: 'CC BY-SA 3.0',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_Malaysia_Petronas-Twin-Towers-01.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Petronas Panorama II.jpg',
+    author: 'Someformofhuman',
+    license: 'CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Petronas_Panorama_II.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'bangkok',
@@ -339,15 +443,6 @@ export const imageCredits: ImageCredit[] = [
     modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
   },
   {
-    slot: 'hanoi',
-    subject: 'Hoan Kiem Lake - Hanoi, Vietnam - DSC03695.JPG',
-    author: 'Daderot',
-    license: 'CC0',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Hoan_Kiem_Lake_-_Hanoi,_Vietnam_-_DSC03695.JPG',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
-  },
-  {
     slot: 'ho-chi-minh',
     subject: 'Río Saigón, Ciudad Ho Chi Minh, Vietnam, 2013-08-14, DD 29.JPG',
     author: 'Diego Delso',
@@ -358,12 +453,12 @@ export const imageCredits: ImageCredit[] = [
   },
   {
     slot: 'tokyo',
-    subject: 'Tokio skyline from Tokyo Metropolitan Government Building.jpg',
-    author: 'Max221B',
+    subject: 'Tokyo Tower 2023.jpg',
+    author: 'Akonnchiroll',
     license: 'CC BY-SA 4.0',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Tokio_skyline_from_Tokyo_Metropolitan_Government_Building.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'kyoto',
@@ -386,20 +481,21 @@ export const imageCredits: ImageCredit[] = [
   },
   {
     slot: 'seoul',
-    subject: 'Seoul Skyline from Namsan (6907572103).jpg',
-    author: 'Jimmy McIntyre - Editor HDR One Magazine',
-    license: 'CC BY-SA 2.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Seoul_Skyline_from_Namsan_(6907572103).jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: '광화문 월대.jpg',
+    author: '서울관광 아카이브',
+    license: 'KOGL Type 1',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:광화문_월대.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'taipei',
-    subject: 'Taipei city skyline, Taiwan (8641551589).jpg',
-    author: 'Luke Ma from Taipei, Taiwan ROC',
-    license: 'CC BY 2.0',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Taipei_city_skyline,_Taiwan_(8641551589).jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Taipei Taiwan Taipei-101-Tower-01.jpg',
+    author: 'CEphoto, Uwe Aranas',
+    license: 'CC BY-SA 3.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Taipei-101-Tower-01.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'hong-kong',
@@ -419,11 +515,12 @@ export const imageCredits: ImageCredit[] = [
   },
   {
     slot: 'istanbul',
-    subject: 'Istanbul siluet.jpg',
-    author: 'Sinoplu diyojen at Turkish Wikipedia',
-    license: 'Public domain',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Istanbul_siluet.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Istanbul (34223582516) (cropped).jpg',
+    author: 'Pedro Szekely from Los Angeles, USA',
+    license: 'CC BY-SA 2.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Istanbul_(34223582516)_(cropped).jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'london',
@@ -478,19 +575,22 @@ export const imageCredits: ImageCredit[] = [
   },
   {
     slot: 'berlin',
-    subject: 'Brandenburg Gate Quadriga at Night.jpg',
-    author: 'א (Aleph) Creator: Johann Gottfried Schadow',
-    license: 'CC BY-SA 2.5',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Brandenburg_Gate_Quadriga_at_Night.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Brandenburger Tor abends.jpg',
+    author: 'Thomas Wolf , www.foto-tw.de',
+    license: 'CC BY-SA 3.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'praha',
-    subject: 'Prague skyline at dawn.jpg',
-    author: 'Petar Milošević',
-    license: 'CC BY-SA 4.0',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Prague_skyline_at_dawn.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Prague 07-2016 view from Lesser Town Tower of Charles Bridge img3.jpg',
+    author: 'A.Savin',
+    license: 'FAL',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'athena',
@@ -561,12 +661,12 @@ export const imageCredits: ImageCredit[] = [
   },
   {
     slot: 'cape-town',
-    subject: 'Cape Town (ZA), Table Mountain -- 2024 -- 2821.jpg',
-    author: 'Dietmar Rabich',
-    license: 'CC BY-SA 4.0',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Table_Mountain_--_2024_--_2821.jpg',
-    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+    subject: 'Table Mountain DanieVDM.jpg',
+    author: 'Danie van der Merwe from Cape Town, South Africa',
+    license: 'CC BY 2.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg',
+    modification:
+      'Diperkecil ke lebar maksimal 800 px dan dikompresi ulang, tanpa perubahan warna.',
   },
   {
     slot: 'sydney',
@@ -591,6 +691,15 @@ export const imageCredits: ImageCredit[] = [
     license: 'CC BY-SA 3.0',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Auckland_Skyline_as_seen_from_Devonport_100128_2.jpg',
+    modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
+  },
+  {
+    slot: 'hanoi',
+    subject: 'Hoan Kiem Lake - Hanoi, Vietnam - DSC03695.JPG',
+    author: 'Daderot',
+    license: 'CC0',
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Hoan_Kiem_Lake_-_Hanoi,_Vietnam_-_DSC03695.JPG',
     modification: 'Diperkecil dan dikompresi ulang, tanpa pangkas atau perubahan warna.',
   },
 ]

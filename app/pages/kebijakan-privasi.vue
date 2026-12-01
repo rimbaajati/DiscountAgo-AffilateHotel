@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useSeoMeta({
-  title: 'Kebijakan Privasi: Afiliasi Hotel',
+  title: 'Kebijakan Privasi: DISCOUNTAGO',
   description:
     'Ringkasan data yang diproses situs ini, penggunaan cookie afiliasi, dan cara menghubungi kami.',
 })

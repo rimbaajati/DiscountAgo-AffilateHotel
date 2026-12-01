@@ -5,29 +5,30 @@ const props = withDefaults(defineProps<{ destination: Destination; variant?: 'ar
   variant: 'arch',
 })
 
+const emit = defineEmits<{
+  select: [Destination]
+}>()
+
 const { buildAffiliateUrl } = useAffiliateUrl()
-const { trackAffiliateClick } = useTrack()
 
 const href = computed(() => buildAffiliateUrl(props.destination))
-const actionLabel = computed(() => 'Lihat hotel di ' + props.destination.name)
+const actionLabel = computed(() => 'Lihat landmark & hotel di ' + props.destination.name)
 
-function onArchClick() {
-  trackAffiliateClick('kartu', props.destination.slug, actionLabel.value)
+function onSelect() {
+  emit('select', props.destination)
 }
 </script>
 
 <template>
-  <a
+  <button
     v-if="variant === 'arch'"
-    :href="href"
-    target="_blank"
-    rel="noopener sponsored nofollow"
-    class="group block select-none focus-visible:rounded-2xl active:scale-[0.99]"
-    :aria-label="actionLabel + ', ' + destination.country + ' di situs mitra'"
-    @click="onArchClick"
+    type="button"
+    class="group relative block w-full text-left select-none focus-visible:rounded-2xl active:scale-[0.99]"
+    :aria-label="actionLabel + ', ' + destination.country"
+    @click="onSelect"
   >
     <div
-      class="relative aspect-3/4 w-full overflow-hidden rounded-full bg-navy transition-transform duration-250 ease-out group-hover:-translate-y-0.5"
+      class="relative aspect-3/4 w-full overflow-hidden rounded-full bg-[#072654] transition-transform duration-250 ease-out group-hover:-translate-y-0.5"
     >
       <img
         :src="destination.image.src"
@@ -36,15 +37,16 @@ function onArchClick() {
         :height="destination.image.height"
         loading="lazy"
         decoding="async"
+        referrerpolicy="no-referrer"
         class="size-full object-cover transition-transform duration-250 ease-out group-hover:scale-105"
       />
       <div class="arch-shade pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
-        class="pointer-events-none absolute inset-0 rounded-full border-[3.5px] border-white/40"
+        class="pointer-events-none absolute inset-0 rounded-full border-[4.5px] border-white/45"
         aria-hidden="true"
       />
 
-      <div class="absolute inset-x-0 bottom-7 flex flex-col items-center px-2.5 text-center">
+      <div class="absolute inset-x-0 bottom-11 flex flex-col items-center px-3 text-center">
         <span
           class="max-w-full truncate text-[11px] font-medium leading-snug text-white/95 sm:text-[12px]"
         >
@@ -58,18 +60,21 @@ function onArchClick() {
       </div>
     </div>
 
-    <div class="relative z-10 -mt-6 flex flex-col items-start">
+    <!-- Potongan putih di kiri bawah persis gaya kartu referensi -->
+    <div class="pointer-events-none relative z-10 -mt-11 flex flex-col items-start">
       <span
-        class="max-w-[78%] truncate rounded-tl-[6px] rounded-tr-[12px] bg-white px-2 pt-1 pb-0.5 text-[11px] font-medium leading-tight text-ink-muted"
+        class="max-w-[68%] truncate rounded-tr-[14px] bg-white pl-1.5 pr-3 pt-1.5 pb-0.5 text-[11px] font-medium leading-tight text-ink-muted"
       >
         {{ destination.spots[0] ?? destination.country }}
       </span>
-      <div class="w-full bg-white px-2 pt-0.5 pb-0.5 text-[12px] leading-snug sm:text-[13px]">
-        <span class="font-bold text-secondary-text group-hover:underline">Lihat hotel</span>
-        <span class="text-[11px] text-ink-muted"> · mitra</span>
+      <div
+        class="max-w-[90%] truncate rounded-tr-[10px] bg-white pl-1.5 pr-2.5 pt-0.5 pb-1 text-[12px] leading-snug sm:text-[13px]"
+      >
+        <span class="font-bold text-[#c2410c] group-hover:underline">Lihat hotel</span>
+        <span class="text-[11px] text-ink-muted">/Agoda</span>
       </div>
     </div>
-  </a>
+  </button>
 
   <article v-else class="group flex h-full flex-col">
     <div class="relative overflow-hidden rounded-md bg-surface">
@@ -96,7 +101,7 @@ function onArchClick() {
       <div class="mt-auto pt-3">
         <AffiliateLink
           :href="href"
-          :label="actionLabel"
+          :label="'Lihat hotel di ' + destination.name"
           placement="kartu"
           :destination="destination.slug"
           variant="tertiary"
@@ -112,11 +117,11 @@ function onArchClick() {
 .arch-shade {
   background: linear-gradient(
     180deg,
-    rgba(11, 31, 58, 0) 0%,
-    rgba(11, 31, 58, 0.12) 36%,
-    rgba(8, 32, 74, 0.84) 54%,
-    rgba(7, 37, 84, 0.96) 72%,
-    #072554 100%
+    rgba(7, 38, 84, 0) 0%,
+    rgba(7, 38, 84, 0) 52%,
+    rgba(7, 38, 84, 0.55) 64%,
+    rgba(7, 38, 84, 0.92) 76%,
+    #072654 100%
   );
 }
 </style>

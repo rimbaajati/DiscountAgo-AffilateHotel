@@ -38,7 +38,7 @@ function go(event: MouseEvent, id: string, hash: string) {
     <div class="hero-overlay absolute inset-0 -z-10" aria-hidden="true" />
 
     <div
-      class="mx-auto flex min-h-[640px] max-w-[1200px] flex-col items-center px-4 pt-24 pb-16 text-center lg:min-h-[760px] lg:px-6 lg:pt-32"
+      class="mx-auto flex min-h-[580px] max-w-[1320px] flex-col items-center px-4 pt-20 pb-12 text-center lg:min-h-[680px] lg:px-6 lg:pt-28"
     >
       <h1 class="t-hero-jawa max-w-4xl text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]">
         <span class="block">{{ appConfig.hero.title }}</span>
@@ -79,7 +79,7 @@ function go(event: MouseEvent, id: string, hash: string) {
         </ul>
       </nav>
 
-      <div class="mt-10 w-full max-w-[1000px]">
+      <div class="mt-8 w-full max-w-[1040px]">
         <PromoBox />
       </div>
 

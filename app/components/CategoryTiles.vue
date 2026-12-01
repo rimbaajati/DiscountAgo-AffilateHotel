@@ -21,6 +21,7 @@ const emit = defineEmits<{ select: [CategoryId] }>()
         :height="category.image.height"
         loading="lazy"
         decoding="async"
+        referrerpolicy="no-referrer"
         class="absolute inset-0 size-full object-cover transition-transform duration-250 group-hover:scale-105"
       />
       <div

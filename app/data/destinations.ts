@@ -15,13 +15,18 @@ export const categories: Category[] = [
     id: 'pantai-alam',
     label: 'Pantai & Alam',
     blurb: 'Laut, pulau, dan pemandangan terbuka',
-    image: { src: '/img/bali.jpg', alt: 'Pantai tropis di Bali', width: 800, height: 533 },
+    image: {
+      src: 'https://image.jimcdn.com/app/cms/image/transf/dimension=682x2048:format=jpg/path/s9524a0afdc5b40b0/image/iabf483a62d2988e2/version/1739006929/image.jpg',
+      alt: 'Pura Ulun Danu Beratan, Bali',
+      width: 682,
+      height: 1025,
+    },
   },
   {
     id: 'kota',
     label: 'Kota',
     blurb: 'Mudah dijangkau, banyak pilihan hotel',
-    image: { src: '/img/jakarta.jpg', alt: 'Cakrawala kota Jakarta', width: 800, height: 534 },
+    image: { src: '/img/jakarta.jpg', alt: 'Cakrawala kota Jakarta', width: 800, height: 391 },
   },
   {
     id: 'budaya-sejarah',
@@ -31,7 +36,7 @@ export const categories: Category[] = [
       src: '/img/yogyakarta.jpg',
       alt: 'Suasana Malioboro, Yogyakarta',
       width: 800,
-      height: 533,
+      height: 1200,
     },
   },
   {
@@ -42,7 +47,7 @@ export const categories: Category[] = [
       src: '/img/bandung.jpg',
       alt: 'Perbukitan hijau di sekitar Bandung',
       width: 800,
-      height: 602,
+      height: 600,
     },
   },
 ]
@@ -57,10 +62,10 @@ export const destinations: Destination[] = [
     tagline: 'Pantai, pura, dan matahari terbenam yang tak pernah bosan',
     spots: ['Pantai Seminyak', 'Ubud', 'Tanah Lot'],
     image: {
-      src: '/img/bali.jpg',
-      alt: 'Pemandangan Bali, Indonesia',
-      width: 800,
-      height: 533,
+      src: 'https://image.jimcdn.com/app/cms/image/transf/dimension=682x2048:format=jpg/path/s9524a0afdc5b40b0/image/iabf483a62d2988e2/version/1739006929/image.jpg',
+      alt: 'Pura Ulun Danu Beratan di Bali, Indonesia',
+      width: 682,
+      height: 1025,
     },
   },
   {
@@ -75,7 +80,7 @@ export const destinations: Destination[] = [
       src: '/img/yogyakarta.jpg',
       alt: 'Pemandangan Yogyakarta, Indonesia',
       width: 800,
-      height: 533,
+      height: 1200,
     },
   },
   {
@@ -105,7 +110,7 @@ export const destinations: Destination[] = [
       src: '/img/jakarta.jpg',
       alt: 'Pemandangan Jakarta, Indonesia',
       width: 800,
-      height: 534,
+      height: 391,
     },
   },
   {
@@ -120,7 +125,7 @@ export const destinations: Destination[] = [
       src: '/img/bandung.jpg',
       alt: 'Pemandangan Bandung, Indonesia',
       width: 800,
-      height: 602,
+      height: 600,
     },
   },
   {
@@ -135,7 +140,7 @@ export const destinations: Destination[] = [
       src: '/img/semarang.jpg',
       alt: 'Pemandangan Semarang, Indonesia',
       width: 800,
-      height: 534,
+      height: 449,
     },
   },
   {
@@ -150,7 +155,7 @@ export const destinations: Destination[] = [
       src: '/img/banda-aceh.jpg',
       alt: 'Pemandangan Banda Aceh, Indonesia',
       width: 800,
-      height: 600,
+      height: 450,
     },
   },
   {
@@ -300,7 +305,7 @@ export const destinations: Destination[] = [
       src: '/img/malang.jpg',
       alt: 'Pemandangan Malang, Indonesia',
       width: 800,
-      height: 600,
+      height: 468,
     },
   },
   {
@@ -330,7 +335,7 @@ export const destinations: Destination[] = [
       src: '/img/labuan-bajo.jpg',
       alt: 'Pemandangan Labuan Bajo, Indonesia',
       width: 800,
-      height: 600,
+      height: 534,
     },
   },
   {
@@ -405,7 +410,7 @@ export const destinations: Destination[] = [
       src: '/img/samarinda.jpg',
       alt: 'Pemandangan Samarinda, Indonesia',
       width: 800,
-      height: 533,
+      height: 1062,
     },
   },
   {
@@ -435,7 +440,7 @@ export const destinations: Destination[] = [
       src: '/img/manado.jpg',
       alt: 'Pemandangan Manado, Indonesia',
       width: 800,
-      height: 536,
+      height: 600,
     },
   },
   {
@@ -570,7 +575,7 @@ export const destinations: Destination[] = [
       src: '/img/kuala-lumpur.jpg',
       alt: 'Pemandangan Kuala Lumpur, Malaysia',
       width: 800,
-      height: 533,
+      height: 1317,
     },
   },
   {
@@ -645,7 +650,7 @@ export const destinations: Destination[] = [
       src: '/img/tokyo.jpg',
       alt: 'Pemandangan Tokyo, Jepang',
       width: 800,
-      height: 450,
+      height: 1067,
     },
   },
   {
@@ -690,7 +695,7 @@ export const destinations: Destination[] = [
       src: '/img/seoul.jpg',
       alt: 'Pemandangan Seoul, Korea Selatan',
       width: 800,
-      height: 422,
+      height: 533,
     },
   },
   {
@@ -705,7 +710,7 @@ export const destinations: Destination[] = [
       src: '/img/taipei.jpg',
       alt: 'Pemandangan Taipei, Taiwan',
       width: 800,
-      height: 534,
+      height: 533,
     },
   },
   {
@@ -750,7 +755,7 @@ export const destinations: Destination[] = [
       src: '/img/istanbul.jpg',
       alt: 'Pemandangan Istanbul, Turki',
       width: 800,
-      height: 366,
+      height: 674,
     },
   },
   {
@@ -855,7 +860,7 @@ export const destinations: Destination[] = [
       src: '/img/berlin.jpg',
       alt: 'Pemandangan Berlin, Jerman',
       width: 800,
-      height: 600,
+      height: 533,
     },
   },
   {
@@ -870,7 +875,7 @@ export const destinations: Destination[] = [
       src: '/img/praha.jpg',
       alt: 'Pemandangan Praha, Ceko',
       width: 800,
-      height: 484,
+      height: 533,
     },
   },
   {
@@ -1005,7 +1010,7 @@ export const destinations: Destination[] = [
       src: '/img/cape-town.jpg',
       alt: 'Pemandangan Cape Town, Afrika Selatan',
       width: 800,
-      height: 533,
+      height: 523,
     },
   },
   {

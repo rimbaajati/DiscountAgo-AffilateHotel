@@ -31,7 +31,7 @@ async function copy() {
 
 <template>
   <div v-if="appConfig.promoBar.enabled" class="bg-navy text-white">
-    <div class="mx-auto flex h-9 max-w-[1200px] items-center justify-between gap-3 px-4 lg:px-6">
+    <div class="mx-auto flex h-9 max-w-[1320px] items-center justify-between gap-3 px-4 lg:px-6">
       <p class="t-caption truncate">
         {{ appConfig.promoBar.prefix }}:
         <strong class="tracking-[0.12em]">{{ promo.code }}</strong>

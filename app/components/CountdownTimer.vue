@@ -11,7 +11,7 @@ const units = computed(() => [
 
 <template>
   <div v-if="finished" class="t-small text-center text-ink-muted">
-    <p>Promo periode ini sudah berakhir.</p>
+    <p>Selamat Hari Natal!</p>
   </div>
   <div v-else class="flex items-stretch justify-center gap-2 sm:gap-3">
     <div

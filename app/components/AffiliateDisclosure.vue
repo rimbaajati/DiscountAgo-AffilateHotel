@@ -9,7 +9,7 @@ withDefaults(defineProps<{ tone?: 'soft' | 'plain' | 'on-dark' }>(), { tone: 'so
     :class="{
       'bg-warning/70 text-ink': tone === 'soft',
       'text-ink-muted': tone === 'plain',
-      'bg-navy/35 text-white/90': tone === 'on-dark',
+      'bg-navy/80 text-white backdrop-blur-xs': tone === 'on-dark',
     }"
   >
     <AppIcon

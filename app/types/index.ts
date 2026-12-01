@@ -28,6 +28,16 @@ export interface Destination {
   cityId?: string
 }
 
+export interface FlightRoute {
+  id: string
+  slug: string
+  country: string
+  origin: string
+  destination: string
+  subtitle: string
+  image: DestinationImage
+}
+
 export interface PromoConfig {
   code: string
   summary: string

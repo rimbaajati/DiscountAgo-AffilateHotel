@@ -1,16 +1,19 @@
 <script setup lang="ts">
 import { categories, destinations } from '~/data/destinations'
 import { faqs } from '~/data/faq'
+import { flights } from '~/data/flights'
 import { steps } from '~/data/steps'
 import { tips } from '~/data/tips'
-import type { CategoryId } from '~/types'
+import type { CategoryId, Destination } from '~/types'
 
 const appConfig = useAppConfig()
+const reasons = appConfig.reasons
 const { track } = useTrack()
 const siteUrl = useRuntimeConfig().public.siteUrl
 
 const activeCategory = ref<CategoryId | 'semua'>('semua')
 const search = ref('')
+const selectedDestination = ref<Destination | null>(null)
 
 const normalized = computed(() => search.value.trim().toLowerCase())
 
@@ -41,17 +44,11 @@ watch([activeCategory, search], () => {
   })
 })
 
-function selectCategory(id: CategoryId) {
-  activeCategory.value = id
-  track('filter_change', { category: id })
-  document.getElementById('destinasi')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-}
-
 useSeoMeta({
-  title: 'Afiliasi Hotel: Hotel Pilihan untuk Liburan Anda',
+  title: 'DISCOUNTAGO: Hotel Pilihan untuk Liburan Anda',
   description:
     'Kode promo hotel, panduan memesan, dan 67 kota tujuan di Indonesia serta mancanegara. Transaksi selesai di situs mitra.',
-  ogTitle: 'Afiliasi Hotel: Hotel Pilihan untuk Liburan Anda',
+  ogTitle: 'DISCOUNTAGO: Hotel Pilihan untuk Liburan Anda',
   ogDescription:
     'Salin kode promo, pilih kota, lalu pesan hotel langsung di situs mitra. Indonesia dan mancanegara.',
   ogType: 'website',
@@ -67,8 +64,8 @@ useHead({
     <HeroSection />
 
     <!-- Countdown -->
-    <section class="bg-white py-8 lg:py-10" aria-labelledby="countdown-title">
-      <div class="mx-auto flex max-w-[1200px] flex-col items-center gap-3 px-4 lg:px-6">
+    <section class="bg-white py-5 lg:py-6" aria-labelledby="countdown-title">
+      <div class="mx-auto flex max-w-[1320px] flex-col items-center gap-2.5 px-4 lg:px-6">
         <h2
           id="countdown-title"
           class="t-caption font-bold tracking-wider text-ink-muted uppercase"
@@ -80,17 +77,23 @@ useHead({
     </section>
 
     <!-- Destinasi -->
-    <section id="destinasi" class="bg-white py-12 lg:py-16" aria-labelledby="destinasi-title">
-      <div class="mx-auto max-w-[1200px] px-4 lg:px-6">
+    <section id="destinasi" class="bg-white py-8 lg:py-10" aria-labelledby="destinasi-title">
+      <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
         <div class="max-w-2xl">
-          <h2 id="destinasi-title" class="t-h2 text-navy">Mau menginap di mana?</h2>
-          <p class="t-body mt-2 text-ink-muted">
-            {{ destinations.length }} kota di Indonesia dan mancanegara. Pilih kategori, atau cari
-            langsung nama kotanya.
+          <p
+            class="t-caption inline-flex items-center gap-1.5 rounded-pill bg-mint px-3 py-1 font-bold tracking-wide text-accent-text uppercase"
+          >
+            <AppIcon name="compass" :size="14" />
+            Eksplorasi Destinasi
+          </p>
+          <h2 id="destinasi-title" class="t-h2 mt-2.5 text-navy">Mau menginap di mana?</h2>
+          <p class="t-body mt-1.5 text-ink-muted">
+            {{ destinations.length }} kota di Indonesia dan mancanegara. Pilih suasana liburan atau
+            cari langsung kota tujuan Anda.
           </p>
         </div>
 
-        <div class="mt-6">
+        <div class="mt-5">
           <DestinationFilter
             v-model="activeCategory"
             v-model:query="search"
@@ -100,117 +103,135 @@ useHead({
           />
         </div>
 
-        <p v-if="filtered.length === 0" class="t-body mt-8 text-ink-muted">
+        <p v-if="filtered.length === 0" class="t-body mt-6 text-ink-muted">
           Tidak ada kota yang cocok. Coba kata lain atau pilih "Semua".
         </p>
 
-        <div v-else class="mt-8 space-y-10">
-          <div v-if="domesticDestinations.length > 0">
-            <h3 class="mb-4 text-[18px] font-bold text-navy lg:text-[20px]">
-              Jelajahi pilihan kota di Indonesia
-            </h3>
-            <ScrollCarousel :items="domesticDestinations" label="Destinasi pilihan di Indonesia">
-              <template #default="{ item }">
-                <DestinationCard :destination="item" />
-              </template>
-            </ScrollCarousel>
-          </div>
+        <div v-else class="mt-6 space-y-8">
+          <ScrollCarousel
+            v-if="domesticDestinations.length > 0"
+            :items="domesticDestinations"
+            label="Destinasi pilihan di Indonesia"
+          >
+            <template #header>
+              <h3 class="mb-3 text-[18px] font-bold text-navy lg:text-[20px]">
+                Jelajahi pilihan kota di Indonesia
+              </h3>
+            </template>
+            <template #default="{ item }">
+              <DestinationCard :destination="item" @select="selectedDestination = $event" />
+            </template>
+          </ScrollCarousel>
 
-          <div v-if="internationalDestinations.length > 0">
-            <h3 class="mb-4 text-[18px] font-bold text-navy lg:text-[20px]">
-              Temukan tujuan baru di mancanegara
-            </h3>
-            <ScrollCarousel
-              :items="internationalDestinations"
-              label="Destinasi pilihan mancanegara"
-            >
-              <template #default="{ item }">
-                <DestinationCard :destination="item" />
-              </template>
-            </ScrollCarousel>
-          </div>
+          <ScrollCarousel
+            v-if="internationalDestinations.length > 0"
+            :items="internationalDestinations"
+            label="Destinasi pilihan mancanegara"
+          >
+            <template #header>
+              <h3 class="mb-3 text-[18px] font-bold text-navy lg:text-[20px]">
+                Temukan tujuan baru di mancanegara
+              </h3>
+            </template>
+            <template #default="{ item }">
+              <DestinationCard :destination="item" @select="selectedDestination = $event" />
+            </template>
+          </ScrollCarousel>
         </div>
+
+        <DestinationLandmarkModal
+          :destination="selectedDestination"
+          @close="selectedDestination = null"
+        />
       </div>
     </section>
 
-    <!-- Petak kategori -->
-    <section class="bg-surface py-12 lg:py-16" aria-labelledby="kategori-title">
-      <div class="mx-auto max-w-[1200px] px-4 lg:px-6">
-        <div class="max-w-2xl">
-          <h2 id="kategori-title" class="t-h2 text-navy">Pilih suasana liburan</h2>
-          <p class="t-body mt-2 text-ink-muted">
-            Empat kategori untuk mempersempit pilihan sebelum melihat daftar kota.
-          </p>
-        </div>
-
-        <div class="mt-6">
-          <CategoryTiles :categories="categories" @select="selectCategory" />
-        </div>
+    <!-- Tiket pesawat pilihan -->
+    <section id="tiket-pesawat" class="bg-white py-8 lg:py-10" aria-labelledby="tiket-title">
+      <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
+        <ScrollCarousel :items="flights" item-width="lebar" label="Rute tiket pesawat pilihan">
+          <template #header>
+            <div class="mb-4 max-w-2xl">
+              <h2 id="tiket-title" class="t-h2 text-navy">Tiket Pesawat Pilihan</h2>
+              <p class="t-body mt-1.5 text-ink-muted">
+                Rute penerbangan populer dari Jakarta. Cek jadwal dan tarif terbaru langsung di
+                situs mitra.
+              </p>
+            </div>
+          </template>
+          <template #default="{ item }">
+            <FlightTicketCard :route="item" />
+          </template>
+        </ScrollCarousel>
       </div>
     </section>
 
     <!-- Cara pesan -->
-    <section id="cara-pesan" class="bg-white py-12 lg:py-16" aria-labelledby="cara-title">
-      <div class="mx-auto max-w-[1200px] px-4 lg:px-6">
-        <div class="max-w-2xl">
-          <h2 id="cara-title" class="t-h2 text-navy">Cara pesan dalam 4 langkah</h2>
-          <p class="t-body mt-2 text-ink-muted">
-            Semua transaksi diselesaikan di situs mitra. Kami hanya membantu menemukan pilihan.
-          </p>
-        </div>
-
-        <div class="mt-8 lg:mt-10">
-          <HowToBook :steps="steps" />
-        </div>
+    <section id="cara-pesan" class="bg-white py-8 lg:py-10" aria-labelledby="cara-title">
+      <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
+        <HowToBook :steps="steps">
+          <template #header>
+            <div class="max-w-2xl">
+              <p
+                class="t-caption inline-flex items-center gap-1.5 rounded-pill border border-white bg-white/80 px-3 py-1 font-bold tracking-wide text-accent-text uppercase backdrop-blur-sm"
+              >
+                <AppIcon name="list-checks" :size="14" />
+                Panduan Singkat
+              </p>
+              <h2 id="cara-title" class="t-h2 mt-2.5 text-navy">Cara pesan dalam 4 langkah</h2>
+              <p class="t-body mt-1.5 text-ink-muted">
+                Semua transaksi diselesaikan di situs mitra. Kami hanya membantu menemukan pilihan.
+              </p>
+            </div>
+          </template>
+        </HowToBook>
       </div>
     </section>
 
     <!-- Tips -->
-    <section id="tips" class="bg-mint py-12 lg:py-16" aria-labelledby="tips-title">
-      <div class="mx-auto max-w-[1200px] px-4 lg:px-6">
+    <section id="tips" class="bg-white py-8 lg:py-10" aria-labelledby="tips-title">
+      <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
         <div class="max-w-2xl">
           <h2 id="tips-title" class="t-h2 text-navy">Tips hemat saat memesan</h2>
-          <p class="t-body mt-2 text-ink-muted">
+          <p class="t-body mt-1.5 text-ink-muted">
             Empat kebiasaan kecil yang sering menghemat lebih banyak.
           </p>
         </div>
 
-        <div class="mt-6">
+        <div class="mt-5">
           <TipsSection :tips="tips" />
         </div>
       </div>
     </section>
 
     <!-- Mengapa halaman ini -->
-    <section class="bg-white py-12 lg:py-16" aria-labelledby="alasan-title">
-      <div class="mx-auto max-w-[1200px] px-4 lg:px-6">
+    <section class="bg-white py-8 lg:py-10" aria-labelledby="alasan-title">
+      <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
         <div class="max-w-2xl">
           <h2 id="alasan-title" class="t-h2 text-navy">Mengapa halaman ini ada</h2>
-          <p class="t-body mt-2 text-ink-muted">
+          <p class="t-body mt-1.5 text-ink-muted">
             Tanpa akun, tanpa formulir. Kami hanya merangkum informasi yang biasanya tersebar.
           </p>
         </div>
 
-        <div class="mt-6">
-          <WhyUs :reasons="appConfig.reasons" />
+        <div class="mt-5">
+          <WhyUs :reasons="reasons" />
         </div>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="bg-surface py-12 lg:py-16" aria-labelledby="faq-title">
+    <section id="faq" class="bg-surface py-8 lg:py-10" aria-labelledby="faq-title">
       <div class="mx-auto max-w-3xl px-4 lg:px-6">
         <h2 id="faq-title" class="t-h2 text-navy">Pertanyaan yang sering muncul</h2>
-        <p class="t-body mt-2 text-ink-muted">Hal-hal yang perlu Anda tahu sebelum memesan.</p>
+        <p class="t-body mt-1.5 text-ink-muted">Hal-hal yang perlu Anda tahu sebelum memesan.</p>
 
-        <div class="mt-6 rounded-md bg-white px-5 shadow-card">
+        <div class="mt-5 rounded-md bg-white px-5 shadow-card">
           <FaqAccordion :items="faqs" />
         </div>
       </div>
     </section>
 
-    <div class="bg-surface pt-12">
-      <ClosingCta />
-    </div>
+    <ClosingCta />
   </div>
 </template>

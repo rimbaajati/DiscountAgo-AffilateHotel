@@ -72,7 +72,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     :class="scrolled ? 'bg-white shadow-card' : 'bg-transparent'"
   >
     <div
-      class="mx-auto flex max-w-[1200px] items-center justify-between px-4 transition-[height] duration-200 lg:px-6"
+      class="mx-auto flex max-w-[1320px] items-center justify-between px-4 transition-[height] duration-200 lg:px-6"
       :class="scrolled ? 'h-14' : 'h-16'"
     >
       <a

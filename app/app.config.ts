@@ -2,7 +2,7 @@ import type { HeroShortcut, NavItem, Reason } from '~/types'
 
 export default defineAppConfig({
   site: {
-    wordmark: 'AfiliasiHotel',
+    wordmark: 'DISCOUNTAGO',
     tagline: 'Rekomendasi hotel untuk liburan Anda',
   },
 
@@ -25,8 +25,8 @@ export default defineAppConfig({
 
   countdown: {
     enabled: true,
-    label: 'Promo berakhir dalam',
-    target: '2027-01-05T23:59:59+07:00',
+    label: 'Hitung Mundur Hari Natal',
+    target: '2026-12-25T00:00:00+07:00',
   },
 
   hero: {

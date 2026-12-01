@@ -2,7 +2,7 @@
 import { imageCredits } from '~/data/imageCredits'
 
 useSeoMeta({
-  title: 'Kredit Gambar: Afiliasi Hotel',
+  title: 'Kredit Gambar: DISCOUNTAGO',
   description: 'Sumber, pemilik, dan lisensi setiap foto yang dipakai di situs ini.',
 })
 </script>
