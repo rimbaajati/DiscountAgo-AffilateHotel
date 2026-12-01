@@ -77,17 +77,17 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     >
       <a
         href="#hero"
-        class="flex items-center gap-2"
+        class="flex min-w-0 items-center gap-2"
         :aria-label="appConfig.site.wordmark + ', ke atas halaman'"
       >
         <span
-          class="flex size-8 items-center justify-center rounded-md"
+          class="flex size-8 shrink-0 items-center justify-center rounded-md"
           :class="scrolled ? 'bg-accent text-white' : 'bg-white text-navy'"
         >
           <AppIcon name="hotel" :size="19" />
         </span>
         <span
-          class="t-body font-bold tracking-[0.14em] uppercase"
+          class="t-body truncate font-bold tracking-[0.14em] uppercase"
           :class="scrolled ? 'text-ink' : 'text-white'"
         >
           {{ appConfig.site.wordmark }}
@@ -153,7 +153,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
     <div
       v-if="menuOpen"
       id="menu-mobile"
-      class="fixed inset-0 z-40 flex flex-col bg-white pt-16 md:hidden"
+      class="fixed inset-0 z-[45] flex flex-col overflow-y-auto bg-white pt-16 md:hidden"
     >
       <nav class="flex flex-col px-4 py-2" aria-label="Navigasi mobile">
         <a

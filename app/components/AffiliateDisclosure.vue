@@ -5,11 +5,12 @@ withDefaults(defineProps<{ tone?: 'soft' | 'plain' | 'on-dark' }>(), { tone: 'so
 
 <template>
   <p
-    class="t-caption flex items-start gap-2 rounded-sm px-3 py-2 text-left"
+    class="t-caption flex items-start gap-2 rounded-xl px-4 py-2 text-left sm:rounded-pill"
     :class="{
       'bg-warning/70 text-ink': tone === 'soft',
       'text-ink-muted': tone === 'plain',
-      'bg-navy/80 text-white backdrop-blur-xs': tone === 'on-dark',
+      'border border-white/15 bg-navy/95 text-white shadow-card backdrop-blur-sm':
+        tone === 'on-dark',
     }"
   >
     <AppIcon

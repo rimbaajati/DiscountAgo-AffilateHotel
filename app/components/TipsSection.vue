@@ -72,7 +72,7 @@ function getTipLabel(id: string): string {
 
 <template>
   <div
-    class="relative overflow-hidden rounded-[28px] border border-[#134e4a]/40 bg-linear-to-br from-[#062328] via-[#0a363c] to-[#0f4c4c] p-4 shadow-raised sm:p-6 lg:p-7"
+    class="relative overflow-hidden rounded-[24px] border border-[#134e4a]/40 bg-linear-to-br from-[#062328] via-[#0a363c] to-[#0f4c4c] p-3.5 shadow-raised sm:rounded-[28px] sm:p-6 lg:p-7"
   >
     <!-- Aksen cincin geometris lembut di balik panel kaca gelap agar efek frosted refraction menonjol -->
     <div
@@ -105,9 +105,24 @@ function getTipLabel(id: string): string {
           </span>
 
           <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="text-[11px] font-bold tracking-wider text-[#5eead4] uppercase">
                 0{{ i + 1 }} · {{ getTipLabel(tip.id) }}
+              </span>
+              <span
+                class="inline-flex items-center gap-1 rounded-pill border px-2 py-0.5 text-[11px] font-semibold sm:hidden"
+                :class="
+                  isChecked(tip.id)
+                    ? 'border-[#5eead4]/50 bg-[#2dd4bf]/25 text-[#99f6e4]'
+                    : 'border-white/25 bg-white/10 text-white/80'
+                "
+              >
+                <AppIcon
+                  :name="isChecked(tip.id) ? 'check' : 'plus'"
+                  :size="11"
+                  :stroke-width="2.5"
+                />
+                {{ isChecked(tip.id) ? 'Dicek' : 'Tandai' }}
               </span>
             </div>
             <h3 class="t-body mt-0.5 font-bold text-white">{{ tip.title }}</h3>
@@ -222,7 +237,7 @@ function getTipLabel(id: string): string {
           <div class="flex items-center gap-2">
             <button
               type="button"
-              class="t-caption inline-flex min-h-10 items-center gap-1.5 rounded-pill border px-3.5 font-bold backdrop-blur-sm transition-colors"
+              class="t-caption inline-flex min-h-11 items-center gap-1.5 rounded-pill border px-3.5 font-bold backdrop-blur-sm transition-colors sm:min-h-10"
               :class="
                 copied
                   ? 'border-[#5eead4] bg-[#2dd4bf]/20 text-[#99f6e4]'
@@ -238,7 +253,7 @@ function getTipLabel(id: string): string {
               :href="affiliateHref"
               target="_blank"
               rel="sponsored noopener noreferrer"
-              class="t-caption inline-flex min-h-10 items-center gap-1 rounded-pill bg-[#2dd4bf] px-3.5 font-bold text-[#062328] shadow-card transition-colors hover:bg-[#5eead4]"
+              class="t-caption inline-flex min-h-11 items-center gap-1 rounded-pill bg-[#2dd4bf] px-3.5 font-bold text-[#062328] shadow-card transition-colors hover:bg-[#5eead4] sm:min-h-10"
               @click="onPartnerGo"
             >
               Cek Harga

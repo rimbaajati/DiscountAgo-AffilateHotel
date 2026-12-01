@@ -33,7 +33,7 @@ async function copyCode() {
 </script>
 
 <template>
-  <div class="relative isolate overflow-hidden pt-24 pb-24 lg:pt-32 lg:pb-32">
+  <div class="relative isolate overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-44 lg:pb-24">
     <img
       src="/img/nusapenida.jpg"
       alt="Pemandangan tebing dan pantai berair biru di Nusa Penida, Bali"
@@ -44,19 +44,12 @@ async function copyCode() {
       class="absolute inset-0 -z-20 size-full object-cover object-center"
     />
 
-    <!-- Overlay gelap agar teks putih dan aksen emas tampil kontras di atas foto -->
-    <div
-      class="absolute inset-0 -z-10 bg-linear-to-b from-[#041b1a]/75 via-[#072322]/72 to-[#061c2c]/82"
-      aria-hidden="true"
-    />
+    <!-- Overlay gelap melandai perlahan dari atas agar tidak membentuk garis abu-abu -->
+    <div class="cta-scrim pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
 
-    <!-- Bleed atas menyatu ke bg-white section di atas & bleed bawah menyatu ke biru tua footer -->
+    <!-- Bleed atas panjang & landai menyatu mulus ke bg-white section di atas -->
     <div
-      class="cta-fog-top pointer-events-none absolute inset-x-0 top-0 -z-10 h-20 lg:h-28"
-      aria-hidden="true"
-    />
-    <div
-      class="cta-fog-bottom pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-20 lg:h-28"
+      class="cta-fog-top pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 sm:h-36 lg:h-52"
       aria-hidden="true"
     />
 
@@ -64,12 +57,12 @@ async function copyCode() {
     <slot name="top" />
 
     <section
-      class="mx-auto mt-14 max-w-[1320px] px-4 text-center lg:mt-20 lg:px-6"
+      class="mx-auto mt-12 max-w-[1320px] px-4 text-center sm:mt-14 lg:mt-20 lg:px-6"
       aria-labelledby="cta-title"
     >
       <h2
         id="cta-title"
-        class="mx-auto max-w-3xl text-[28px] leading-tight font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-[34px] lg:text-[40px]"
+        class="mx-auto max-w-3xl text-[25px] leading-tight font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-[34px] lg:text-[40px]"
       >
         Siap Berangkat?
         <span class="font-['Jawa_Palsu',sans-serif] font-normal tracking-wide text-[#ecc064]">
@@ -109,12 +102,14 @@ async function copyCode() {
       </div>
 
       <!-- Dua tombol aksi di bawah kotak kode -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+      <div
+        class="mx-auto mt-6 flex max-w-xs flex-col items-center justify-center gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:gap-3.5"
+      >
         <a
           :href="href"
           target="_blank"
           rel="sponsored noopener noreferrer"
-          class="t-small inline-flex min-h-11 items-center justify-center gap-2 rounded-pill bg-[#e5b04b] px-6 font-bold text-navy shadow-card transition-colors duration-150 hover:bg-[#f0be5b]"
+          class="t-small inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-pill bg-[#e5b04b] px-6 font-bold text-navy shadow-card transition-colors duration-150 hover:bg-[#f0be5b] sm:w-auto"
           @click="trackAffiliateClick('closing', 'semua', 'Pesan Hotel di Situs Mitra')"
         >
           Pesan Hotel di Situs Mitra
@@ -122,7 +117,7 @@ async function copyCode() {
 
         <a
           href="#destinasi"
-          class="t-small inline-flex min-h-11 items-center justify-center rounded-pill border border-white/35 bg-white/5 px-6 font-semibold text-white backdrop-blur-sm transition-colors duration-150 hover:border-white/70 hover:bg-white/15"
+          class="t-small inline-flex min-h-11 w-full items-center justify-center rounded-pill border border-white/35 bg-white/5 px-6 font-semibold text-white backdrop-blur-sm transition-colors duration-150 hover:border-white/70 hover:bg-white/15 sm:w-auto"
         >
           Lihat Destinasi Lagi
         </a>
@@ -132,21 +127,27 @@ async function copyCode() {
 </template>
 
 <style scoped>
+.cta-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(4, 27, 26, 0.08) 0%,
+    rgba(4, 27, 26, 0.42) 14%,
+    rgba(7, 35, 34, 0.68) 28%,
+    rgba(7, 35, 34, 0.72) 65%,
+    rgba(6, 28, 44, 0.82) 100%
+  );
+}
+
 .cta-fog-top {
   background: linear-gradient(
     180deg,
     #fff 0%,
-    rgba(255, 255, 255, 0.72) 45%,
+    rgba(255, 255, 255, 0.96) 14%,
+    rgba(255, 255, 255, 0.82) 32%,
+    rgba(255, 255, 255, 0.54) 52%,
+    rgba(255, 255, 255, 0.24) 74%,
+    rgba(255, 255, 255, 0.06) 90%,
     rgba(255, 255, 255, 0) 100%
-  );
-}
-
-.cta-fog-bottom {
-  background: linear-gradient(
-    180deg,
-    rgba(8, 47, 104, 0) 0%,
-    rgba(8, 47, 104, 0.72) 55%,
-    #082f68 100%
   );
 }
 </style>

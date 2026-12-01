@@ -23,7 +23,9 @@ function onFooterCtaClick() {
       aria-hidden="true"
     />
 
-    <div class="relative mx-auto max-w-[1320px] px-4 pt-12 pb-8 lg:px-6 lg:pt-14 lg:pb-10">
+    <div
+      class="relative mx-auto max-w-[1320px] px-4 pt-10 pb-24 sm:pb-20 lg:px-6 lg:pt-14 lg:pb-10"
+    >
       <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
         <!-- Kolom 1: Tentang DISCOUNTAGO -->
         <div>

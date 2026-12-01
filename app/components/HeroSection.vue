@@ -38,7 +38,7 @@ function go(event: MouseEvent, id: string, hash: string) {
     <div class="hero-overlay absolute inset-0 -z-10" aria-hidden="true" />
 
     <div
-      class="mx-auto flex min-h-[580px] max-w-[1320px] flex-col items-center px-4 pt-20 pb-12 text-center lg:min-h-[680px] lg:px-6 lg:pt-28"
+      class="relative z-10 mx-auto flex min-h-[580px] max-w-[1320px] flex-col items-center px-4 pt-20 pb-12 text-center lg:min-h-[680px] lg:px-6 lg:pt-28"
     >
       <h1 class="t-hero-jawa max-w-4xl text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.55)]">
         <span class="block">{{ appConfig.hero.title }}</span>
@@ -83,17 +83,19 @@ function go(event: MouseEvent, id: string, hash: string) {
         <PromoBox />
       </div>
 
-      <div class="mt-5 rounded-pill bg-navy/80 px-5 py-2 backdrop-blur-sm">
-        <p class="t-caption text-white">{{ appConfig.promo.termsNote }}</p>
+      <div
+        class="mt-5 rounded-pill border border-white/15 bg-navy/95 px-5 py-2 shadow-card backdrop-blur-sm"
+      >
+        <p class="t-caption font-medium text-white">{{ appConfig.promo.termsNote }}</p>
       </div>
-      <div class="mt-2 max-w-2xl">
+      <div class="mt-2.5 max-w-2xl">
         <AffiliateDisclosure tone="on-dark" />
       </div>
     </div>
 
-    <!-- Kabut: menyatu dengan seksi putih berikutnya -->
+    <!-- Kabut: menyatu dengan seksi putih berikutnya (berada di belakang konten hero) -->
     <div
-      class="hero-fog pointer-events-none absolute inset-x-0 bottom-0 h-40 lg:h-48"
+      class="hero-fog pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-40 lg:h-48"
       aria-hidden="true"
     />
   </section>

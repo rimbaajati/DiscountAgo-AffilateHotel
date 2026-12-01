@@ -20,7 +20,7 @@ withDefaults(
 
 <template>
   <div
-    class="relative overflow-hidden rounded-[28px] border border-sky/80 bg-linear-to-br from-[#8ec5e8]/65 via-[#e8f6ff]/85 to-[#f5d39f]/65 p-5 shadow-raised lg:p-8 xl:p-10"
+    class="relative overflow-hidden rounded-[24px] border border-sky/80 bg-linear-to-br from-[#8ec5e8]/65 via-[#e8f6ff]/85 to-[#f5d39f]/65 p-3.5 shadow-raised sm:rounded-[28px] sm:p-6 lg:p-8 xl:p-10"
   >
     <!-- Lengkung geometris tipis bergaya banner perjalanan -->
     <div
@@ -33,10 +33,10 @@ withDefaults(
     />
 
     <div
-      class="relative grid items-center gap-7 lg:grid-cols-[245px_minmax(0,1fr)] lg:gap-9 xl:grid-cols-[260px_minmax(0,1fr)]"
+      class="relative grid items-center gap-6 lg:grid-cols-[245px_minmax(0,1fr)] lg:gap-9 xl:grid-cols-[260px_minmax(0,1fr)]"
     >
       <!-- Mockup HP beranimasi menampilkan Hero versi mobile -->
-      <div class="mx-auto w-[210px] sm:w-[235px] lg:w-full">
+      <div class="mx-auto w-[190px] sm:w-[235px] lg:w-full">
         <div class="phone-float">
           <img
             :src="previewSrc"
@@ -52,7 +52,7 @@ withDefaults(
 
       <!-- Kotak glassmorphism menampung judul & 4 langkah -->
       <div
-        class="rounded-[22px] border border-white/85 bg-white/65 p-5 shadow-[0_12px_36px_rgba(11,31,58,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl sm:p-6 lg:p-7"
+        class="rounded-[20px] border border-white/85 bg-white/65 p-4 shadow-[0_12px_36px_rgba(11,31,58,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl sm:rounded-[22px] sm:p-6 lg:p-7"
       >
         <slot name="header" />
 

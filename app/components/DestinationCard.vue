@@ -23,7 +23,7 @@ function onSelect() {
   <button
     v-if="variant === 'arch'"
     type="button"
-    class="group relative block w-full text-left select-none focus-visible:rounded-2xl active:scale-[0.99]"
+    class="group relative block w-full text-left select-none [touch-action:pan-x_pan-y] focus-visible:rounded-2xl"
     :aria-label="actionLabel + ', ' + destination.country"
     @click="onSelect"
   >
@@ -37,6 +37,7 @@ function onSelect() {
         :height="destination.image.height"
         loading="lazy"
         decoding="async"
+        draggable="false"
         referrerpolicy="no-referrer"
         class="size-full object-cover transition-transform duration-250 ease-out group-hover:scale-105"
       />
@@ -76,7 +77,7 @@ function onSelect() {
     </div>
   </button>
 
-  <article v-else class="group flex h-full flex-col">
+  <article v-else class="group flex h-full flex-col [touch-action:pan-x_pan-y]">
     <div class="relative overflow-hidden rounded-md bg-surface">
       <img
         :src="destination.image.src"
@@ -85,6 +86,7 @@ function onSelect() {
         :height="destination.image.height"
         loading="lazy"
         decoding="async"
+        draggable="false"
         class="aspect-4/3 w-full object-cover transition-transform duration-250 ease-out group-hover:scale-105"
       />
       <span

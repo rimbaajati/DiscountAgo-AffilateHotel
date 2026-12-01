@@ -59,10 +59,10 @@ const options = computed<{ id: CategoryId | 'semua'; label: string; icon: string
 <template>
   <div class="flex flex-col gap-3">
     <div
-      class="flex flex-col gap-2.5 rounded-[20px] border border-navy/10 bg-linear-to-r from-sky/50 via-white/65 to-mint/50 p-1.5 shadow-[0_8px_28px_rgba(11,31,58,0.07),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between lg:gap-3 lg:rounded-pill"
+      class="flex max-w-full flex-col gap-2.5 overflow-hidden rounded-[20px] border border-navy/10 bg-linear-to-r from-sky/50 via-white/65 to-mint/50 p-1.5 shadow-[0_8px_28px_rgba(11,31,58,0.07),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl lg:flex-row lg:items-center lg:justify-between lg:gap-3 lg:overflow-visible lg:rounded-pill"
     >
       <div
-        class="no-scrollbar flex items-center gap-1.5 overflow-x-auto py-0.5 lg:flex-wrap lg:overflow-visible"
+        class="no-scrollbar flex min-w-0 items-center gap-1.5 overflow-x-auto py-0.5 lg:flex-wrap lg:overflow-visible"
         role="tablist"
         aria-label="Saring destinasi"
       >

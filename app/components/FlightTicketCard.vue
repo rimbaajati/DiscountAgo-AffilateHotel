@@ -16,7 +16,7 @@ function onBookClick() {
 
 <template>
   <article
-    class="group flex h-full flex-col overflow-hidden rounded-lg border border-line/80 bg-white shadow-card transition-shadow duration-200 hover:shadow-raised"
+    class="group flex h-full flex-col overflow-hidden rounded-lg border border-line/80 bg-white shadow-card transition-shadow duration-200 [touch-action:pan-x_pan-y] hover:shadow-raised"
   >
     <div class="aspect-16/10 w-full overflow-hidden bg-surface">
       <img
@@ -26,6 +26,7 @@ function onBookClick() {
         :height="route.image.height"
         loading="lazy"
         decoding="async"
+        draggable="false"
         referrerpolicy="no-referrer"
         class="size-full object-cover transition-transform duration-250 ease-out group-hover:scale-105"
       />
@@ -38,7 +39,9 @@ function onBookClick() {
       </h3>
       <p class="mt-1 text-[13px] text-ink-muted">{{ route.subtitle }}</p>
 
-      <div class="mt-auto flex items-end justify-between gap-3 pt-4">
+      <div
+        class="mt-auto flex flex-col items-stretch gap-2.5 pt-4 sm:flex-row sm:items-end sm:justify-between sm:gap-3"
+      >
         <div class="min-w-0">
           <span class="block text-[11px] font-medium text-ink-muted">Cek tarif tiket</span>
           <span class="block truncate text-[14px] font-bold text-[#c2410c]">
@@ -51,7 +54,7 @@ function onBookClick() {
           target="_blank"
           rel="sponsored noopener noreferrer"
           :aria-label="'Pesan tiket pesawat ' + routeTitle + ' di situs mitra'"
-          class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-pill bg-[#4B9892] px-5 text-[14px] font-bold text-white transition-colors duration-150 hover:bg-[#9a3412] active:bg-[#7c2d12]"
+          class="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-pill bg-[#4B9892] px-4 text-[14px] font-bold text-white transition-colors duration-150 hover:bg-[#9a3412] active:bg-[#7c2d12] sm:w-auto sm:px-5"
           @click="onBookClick"
         >
           Pesan Sekarang
