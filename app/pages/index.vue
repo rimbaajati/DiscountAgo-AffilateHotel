@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { categories, destinations } from '~/data/destinations'
-import { faqs } from '~/data/faq'
 import { flights } from '~/data/flights'
 import { steps } from '~/data/steps'
 import { tips } from '~/data/tips'
@@ -204,34 +203,29 @@ useHead({
       </div>
     </section>
 
-    <!-- Mengapa halaman ini -->
-    <section class="bg-white py-8 lg:py-10" aria-labelledby="alasan-title">
-      <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
-        <div class="max-w-2xl">
-          <h2 id="alasan-title" class="t-h2 text-navy">Mengapa halaman ini ada</h2>
-          <p class="t-body mt-1.5 text-ink-muted">
-            Tanpa akun, tanpa formulir. Kami hanya merangkum informasi yang biasanya tersebar.
-          </p>
-        </div>
+    <!-- Mengapa halaman ini & Siap Berangkat dalam 1 latar foto terpadu -->
+    <ClosingCta>
+      <template #top>
+        <section id="alasan" class="scroll-mt-20" aria-labelledby="alasan-title">
+          <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
+            <div class="max-w-2xl">
+              <h2
+                id="alasan-title"
+                class="t-h2 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
+              >
+                Mengapa halaman ini ada
+              </h2>
+              <p class="t-body mt-1.5 text-white/85 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)]">
+                Tanpa akun, tanpa formulir. Kami hanya merangkum informasi yang biasanya tersebar.
+              </p>
+            </div>
 
-        <div class="mt-5">
-          <WhyUs :reasons="reasons" />
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="bg-surface py-8 lg:py-10" aria-labelledby="faq-title">
-      <div class="mx-auto max-w-3xl px-4 lg:px-6">
-        <h2 id="faq-title" class="t-h2 text-navy">Pertanyaan yang sering muncul</h2>
-        <p class="t-body mt-1.5 text-ink-muted">Hal-hal yang perlu Anda tahu sebelum memesan.</p>
-
-        <div class="mt-5 rounded-md bg-white px-5 shadow-card">
-          <FaqAccordion :items="faqs" />
-        </div>
-      </div>
-    </section>
-
-    <ClosingCta />
+            <div class="mt-6">
+              <WhyUs :reasons="reasons" />
+            </div>
+          </div>
+        </section>
+      </template>
+    </ClosingCta>
   </div>
 </template>

@@ -44,14 +44,12 @@ export default defineAppConfig({
     { id: 'destinasi', label: 'Destinasi', href: '#destinasi' },
     { id: 'cara-pesan', label: 'Cara Pesan', href: '#cara-pesan' },
     { id: 'tips', label: 'Tips', href: '#tips' },
-    { id: 'faq', label: 'FAQ', href: '#faq' },
   ] as NavItem[],
 
   shortcuts: [
     { id: 'destinasi', label: 'Destinasi', href: '#destinasi', icon: 'map-pin' },
     { id: 'cara-pesan', label: 'Cara Pesan', href: '#cara-pesan', icon: 'list-checks' },
     { id: 'tips', label: 'Tips Hemat', href: '#tips', icon: 'piggy-bank' },
-    { id: 'faq', label: 'FAQ', href: '#faq', icon: 'circle-help' },
   ] as HeroShortcut[],
 
   reasons: [

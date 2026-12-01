@@ -69,9 +69,9 @@ function onFooterCtaClick() {
           </ul>
         </div>
 
-        <!-- Kolom 2: Pertanyaan Umum -->
+        <!-- Kolom 2: Panduan & Informasi -->
         <div>
-          <h2 class="t-body font-bold text-white">Pertanyaan Umum</h2>
+          <h2 class="t-body font-bold text-white">Panduan &amp; Informasi</h2>
           <ul class="mt-4 space-y-2.5">
             <li>
               <a href="/#tips" class="t-small text-white/85 transition-colors hover:text-white">
@@ -79,7 +79,10 @@ function onFooterCtaClick() {
               </a>
             </li>
             <li>
-              <a href="/#faq" class="t-small text-white/85 transition-colors hover:text-white">
+              <a
+                href="/#cara-pesan"
+                class="t-small text-white/85 transition-colors hover:text-white"
+              >
                 Cara Memakai Kode
               </a>
             </li>
@@ -89,8 +92,8 @@ function onFooterCtaClick() {
               </a>
             </li>
             <li>
-              <a href="/#faq" class="t-small text-white/85 transition-colors hover:text-white">
-                FAQ Pemesanan
+              <a href="/#alasan" class="t-small text-white/85 transition-colors hover:text-white">
+                Tentang Halaman Ini
               </a>
             </li>
             <li>
@@ -251,11 +254,11 @@ function onFooterCtaClick() {
                 <AppIcon name="piggy-bank" :size="18" />
               </a>
               <a
-                href="/#faq"
-                aria-label="Pertanyaan umum"
+                href="/#alasan"
+                aria-label="Mengapa halaman ini ada"
                 class="transition-colors hover:text-highlight"
               >
-                <AppIcon name="circle-help" :size="18" />
+                <AppIcon name="shield" :size="18" />
               </a>
             </div>
           </div>

@@ -33,10 +33,7 @@ async function copyCode() {
 </script>
 
 <template>
-  <section
-    class="relative isolate overflow-hidden py-16 text-center lg:py-24"
-    aria-labelledby="cta-title"
-  >
+  <div class="relative isolate overflow-hidden pt-24 pb-24 lg:pt-32 lg:pb-32">
     <img
       src="/img/nusapenida.jpg"
       alt="Pemandangan tebing dan pantai berair biru di Nusa Penida, Bali"
@@ -49,11 +46,27 @@ async function copyCode() {
 
     <!-- Overlay gelap agar teks putih dan aksen emas tampil kontras di atas foto -->
     <div
-      class="absolute inset-0 -z-10 bg-linear-to-b from-[#041b1a]/80 via-[#072322]/75 to-[#061c2c]/85"
+      class="absolute inset-0 -z-10 bg-linear-to-b from-[#041b1a]/75 via-[#072322]/72 to-[#061c2c]/82"
       aria-hidden="true"
     />
 
-    <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
+    <!-- Bleed atas menyatu ke bg-white section di atas & bleed bawah menyatu ke biru tua footer -->
+    <div
+      class="cta-fog-top pointer-events-none absolute inset-x-0 top-0 -z-10 h-20 lg:h-28"
+      aria-hidden="true"
+    />
+    <div
+      class="cta-fog-bottom pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-20 lg:h-28"
+      aria-hidden="true"
+    />
+
+    <!-- Slot section di atas CTA yang berbagi latar belakang foto yang sama -->
+    <slot name="top" />
+
+    <section
+      class="mx-auto mt-14 max-w-[1320px] px-4 text-center lg:mt-20 lg:px-6"
+      aria-labelledby="cta-title"
+    >
       <h2
         id="cta-title"
         class="mx-auto max-w-3xl text-[28px] leading-tight font-bold text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-[34px] lg:text-[40px]"
@@ -114,6 +127,26 @@ async function copyCode() {
           Lihat Destinasi Lagi
         </a>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </template>
+
+<style scoped>
+.cta-fog-top {
+  background: linear-gradient(
+    180deg,
+    #fff 0%,
+    rgba(255, 255, 255, 0.72) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.cta-fog-bottom {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 47, 104, 0) 0%,
+    rgba(8, 47, 104, 0.72) 55%,
+    #082f68 100%
+  );
+}
+</style>
