@@ -30,54 +30,69 @@ export function useReveal() {
   })
 }
 
+/** Mengapit angka ke rentang 0..1. */
+export function clamp01(value: number): number {
+  return Math.min(1, Math.max(0, value))
+}
+
+export interface ScrollProgressOptions {
+  enterStartRatio?: number
+  enterEndRatio?: number
+  leaveStartRatio?: number
+  leaveEndRatio?: number
+}
+
 /**
- * Mengamati satu elemen hingga masuk ke viewport (sekali jalan) dengan dukungan
- * `prefers-reduced-motion` dan pengecekan posisi awal saat mount.
+ * Menghitung progres scroll dua arah (0..1) untuk satu elemen:
+ * 0→1 saat masuk dari bawah viewport, 1 saat di area baca, lalu 1→0 saat meninggalkan atas viewport.
  */
-export function useInViewReveal(
+export function useScrollProgress(
   target: Ref<HTMLElement | null>,
-  options: { threshold?: number; rootMargin?: string; initialCutoffRatio?: number } = {},
+  options: ScrollProgressOptions = {},
 ) {
-  const visible = ref(false)
-  const { threshold = 0.18, rootMargin = '0px 0px -10% 0px', initialCutoffRatio = 0.85 } = options
+  const progress = ref(1)
+  const {
+    enterStartRatio = 0.96,
+    enterEndRatio = 0.46,
+    leaveStartRatio = 0.48,
+    leaveEndRatio = 0.04,
+  } = options
 
   onMounted(() => {
-    if (
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
-      visible.value = true
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      progress.value = 1
       return
     }
 
-    const el = target.value
-    if (!el) return
+    let raf = 0
+    const enterSpan = Math.max(0.05, enterStartRatio - enterEndRatio)
+    const leaveSpan = Math.max(0.05, leaveStartRatio - leaveEndRatio)
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue
-          visible.value = true
-          io.disconnect()
-          break
-        }
-      },
-      { threshold, rootMargin },
-    )
+    function measure() {
+      raf = 0
+      const el = target.value
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const vh = window.innerHeight || 1
+      const enter = clamp01((vh * enterStartRatio - rect.top) / (vh * enterSpan))
+      const leave = clamp01((rect.bottom - vh * leaveEndRatio) / (vh * leaveSpan))
+      progress.value = Math.min(enter, leave)
+    }
 
-    io.observe(el)
+    function onScroll() {
+      if (!raf) raf = requestAnimationFrame(measure)
+    }
 
-    // Jika pengguna langsung membuka anchor atau sudah melewati bagian ini saat mount
-    requestAnimationFrame(() => {
-      if (visible.value) return
-      if (el.getBoundingClientRect().top < window.innerHeight * initialCutoffRatio) {
-        visible.value = true
-        io.disconnect()
-      }
+    measure()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+
+    onBeforeUnmount(() => {
+      if (raf) cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
     })
-
-    onBeforeUnmount(() => io.disconnect())
   })
 
-  return visible
+  return progress
 }

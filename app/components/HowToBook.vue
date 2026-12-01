@@ -18,11 +18,7 @@ withDefaults(
 )
 
 const bannerRef = ref<HTMLElement | null>(null)
-const progress = ref(1)
-
-function clamp01(v: number): number {
-  return Math.min(1, Math.max(0, v))
-}
+const progress = useScrollProgress(bannerRef)
 
 const cardP = computed(() => clamp01(progress.value / 0.72))
 const phoneP = computed(() => clamp01((progress.value - 0.06) / 0.88))
@@ -30,41 +26,6 @@ const phoneP = computed(() => clamp01((progress.value - 0.06) / 0.88))
 function stepP(idx: number): number {
   return clamp01((progress.value - idx * 0.08) / 0.68)
 }
-
-onMounted(() => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    progress.value = 1
-    return
-  }
-
-  let raf = 0
-
-  function measure() {
-    raf = 0
-    const el = bannerRef.value
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const vh = window.innerHeight || 1
-    // Masuk saat mendekati viewport -> penuh di area baca -> turun & menghilang saat ditinggalkan ke atas
-    const enter = clamp01((vh * 0.96 - rect.top) / (vh * 0.5))
-    const leave = clamp01((rect.bottom - vh * 0.04) / (vh * 0.44))
-    progress.value = Math.min(enter, leave)
-  }
-
-  function onScroll() {
-    if (!raf) raf = requestAnimationFrame(measure)
-  }
-
-  measure()
-  window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onScroll, { passive: true })
-
-  onBeforeUnmount(() => {
-    if (raf) cancelAnimationFrame(raf)
-    window.removeEventListener('scroll', onScroll)
-    window.removeEventListener('resize', onScroll)
-  })
-})
 </script>
 
 <template>

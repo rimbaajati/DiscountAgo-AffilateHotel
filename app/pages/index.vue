@@ -10,6 +10,16 @@ const reasons = appConfig.reasons
 const { track } = useTrack()
 const siteUrl = useRuntimeConfig().public.siteUrl
 
+const alasanHeaderRef = ref<HTMLElement | null>(null)
+const alasanHeaderP = useScrollProgress(alasanHeaderRef)
+const alasanHeaderStyle = computed(() => {
+  const p = clamp01(alasanHeaderP.value / 0.72)
+  return {
+    opacity: p,
+    transform: `translate3d(${((1 - p) * -28).toFixed(1)}px, 0, 0)`,
+  }
+})
+
 const activeCategory = ref<CategoryId | 'semua'>('semua')
 const search = ref('')
 const selectedDestination = ref<Destination | null>(null)
@@ -223,7 +233,11 @@ useHead({
       <template #top>
         <section id="alasan" class="scroll-mt-20" aria-labelledby="alasan-title">
           <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
-            <div class="max-w-2xl">
+            <div
+              ref="alasanHeaderRef"
+              class="max-w-2xl will-change-[transform,opacity]"
+              :style="alasanHeaderStyle"
+            >
               <h2
                 id="alasan-title"
                 class="t-h2 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]"
