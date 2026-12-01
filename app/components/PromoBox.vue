@@ -70,7 +70,7 @@ function onGo() {
 
 <template>
   <div
-    class="mx-auto w-full rounded-[20px] border border-line/80 bg-white p-3.5 shadow-raised lg:rounded-pill lg:p-2 lg:pl-6"
+    class="mx-auto w-full rounded-[24px] border-[4.5px] border-white/45 bg-white bg-clip-padding p-3.5 shadow-raised lg:rounded-pill lg:p-2 lg:pl-6"
     role="group"
     aria-labelledby="promo-title"
   >

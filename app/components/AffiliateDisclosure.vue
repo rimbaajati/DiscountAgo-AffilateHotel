@@ -9,7 +9,7 @@ withDefaults(defineProps<{ tone?: 'soft' | 'plain' | 'on-dark' }>(), { tone: 'so
     :class="{
       'bg-warning/70 text-ink': tone === 'soft',
       'text-ink-muted': tone === 'plain',
-      'border border-white/15 bg-navy/95 text-white shadow-card backdrop-blur-sm':
+      'border border-white/35 bg-navy/68 text-white shadow-[0_8px_24px_rgba(11,31,58,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl':
         tone === 'on-dark',
     }"
   >

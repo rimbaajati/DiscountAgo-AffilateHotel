@@ -13,6 +13,14 @@ const { buildAffiliateUrl } = useAffiliateUrl()
 
 const href = computed(() => buildAffiliateUrl(props.destination))
 const actionLabel = computed(() => 'Lihat landmark & hotel di ' + props.destination.name)
+const imageStyle = computed(() => {
+  const { objectPosition, scale } = props.destination.image
+  if (!objectPosition && !scale) return undefined
+  return {
+    ...(objectPosition ? { objectPosition } : {}),
+    ...(scale ? { transform: `scale(${scale})`, transformOrigin: '50% 100%' } : {}),
+  }
+})
 
 function onSelect() {
   emit('select', props.destination)
@@ -30,17 +38,20 @@ function onSelect() {
     <div
       class="relative aspect-3/4 w-full overflow-hidden rounded-full bg-[#072654] transition-transform duration-250 ease-out group-hover:-translate-y-0.5"
     >
-      <img
-        :src="destination.image.src"
-        :alt="destination.image.alt"
-        :width="destination.image.width"
-        :height="destination.image.height"
-        loading="lazy"
-        decoding="async"
-        draggable="false"
-        referrerpolicy="no-referrer"
-        class="size-full object-cover transition-transform duration-250 ease-out group-hover:scale-105"
-      />
+      <div class="size-full transition-transform duration-250 ease-out group-hover:scale-105">
+        <img
+          :src="destination.image.src"
+          :alt="destination.image.alt"
+          :width="destination.image.width"
+          :height="destination.image.height"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          referrerpolicy="no-referrer"
+          :style="imageStyle"
+          class="size-full object-cover"
+        />
+      </div>
       <div class="arch-shade pointer-events-none absolute inset-0" aria-hidden="true" />
       <div
         class="pointer-events-none absolute inset-0 rounded-full border-[4.5px] border-white/45"
@@ -78,17 +89,20 @@ function onSelect() {
   </button>
 
   <article v-else class="group flex h-full flex-col [touch-action:pan-x_pan-y]">
-    <div class="relative overflow-hidden rounded-md bg-surface">
-      <img
-        :src="destination.image.src"
-        :alt="destination.image.alt"
-        :width="destination.image.width"
-        :height="destination.image.height"
-        loading="lazy"
-        decoding="async"
-        draggable="false"
-        class="aspect-4/3 w-full object-cover transition-transform duration-250 ease-out group-hover:scale-105"
-      />
+    <div class="relative aspect-4/3 overflow-hidden rounded-md bg-surface">
+      <div class="size-full transition-transform duration-250 ease-out group-hover:scale-105">
+        <img
+          :src="destination.image.src"
+          :alt="destination.image.alt"
+          :width="destination.image.width"
+          :height="destination.image.height"
+          loading="lazy"
+          decoding="async"
+          draggable="false"
+          :style="imageStyle"
+          class="size-full object-cover"
+        />
+      </div>
       <span
         class="t-caption absolute top-3 left-3 rounded-pill bg-white/90 px-2.5 py-0.5 font-bold text-ink backdrop-blur"
       >

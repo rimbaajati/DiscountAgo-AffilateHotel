@@ -170,16 +170,24 @@ useHead({
       <div class="mx-auto max-w-[1320px] px-4 lg:px-6">
         <HowToBook :steps="steps">
           <template #header>
-            <div class="max-w-2xl">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="max-w-2xl">
+                <h2
+                  id="cara-title"
+                  class="text-[20px] leading-snug font-bold text-navy lg:text-[26px]"
+                >
+                  Cara pesan dalam 4 langkah
+                </h2>
+                <p class="t-small mt-0.5 text-ink-muted">
+                  Semua transaksi diselesaikan di situs mitra. Kami hanya membantu menemukan
+                  pilihan.
+                </p>
+              </div>
               <p
-                class="t-caption inline-flex items-center gap-1.5 rounded-pill border border-white bg-white/80 px-3 py-1 font-bold tracking-wide text-accent-text uppercase backdrop-blur-sm"
+                class="t-caption inline-flex shrink-0 items-center gap-1.5 rounded-pill border border-white bg-white/80 px-2.5 py-0.5 font-bold tracking-wide text-accent-text uppercase backdrop-blur-sm"
               >
-                <AppIcon name="list-checks" :size="14" />
+                <AppIcon name="list-checks" :size="13" />
                 Panduan Singkat
-              </p>
-              <h2 id="cara-title" class="t-h2 mt-2.5 text-navy">Cara pesan dalam 4 langkah</h2>
-              <p class="t-body mt-1.5 text-ink-muted">
-                Semua transaksi diselesaikan di situs mitra. Kami hanya membantu menemukan pilihan.
               </p>
             </div>
           </template>

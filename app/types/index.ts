@@ -14,6 +14,8 @@ export interface DestinationImage {
   alt: string
   width: number
   height: number
+  objectPosition?: string
+  scale?: number
 }
 
 export interface Destination {

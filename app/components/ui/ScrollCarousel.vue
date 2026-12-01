@@ -87,10 +87,7 @@ function onPointerUp() {
   if (Math.abs(velocity) > 0.6 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     momentumRaf = requestAnimationFrame(runMomentum)
   }
-  if (
-    Math.abs(velocity) > 0.6 &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
+  if (Math.abs(velocity) > 0.6 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     momentumRaf = requestAnimationFrame(runMomentum)
   }
 }

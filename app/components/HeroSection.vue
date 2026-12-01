@@ -84,7 +84,7 @@ function go(event: MouseEvent, id: string, hash: string) {
       </div>
 
       <div
-        class="mt-5 rounded-pill border border-white/15 bg-navy/95 px-5 py-2 shadow-card backdrop-blur-sm"
+        class="mt-5 rounded-pill border border-white/35 bg-navy/68 px-5 py-2 shadow-[0_8px_24px_rgba(11,31,58,0.22),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl"
       >
         <p class="t-caption font-medium text-white">{{ appConfig.promo.termsNote }}</p>
       </div>

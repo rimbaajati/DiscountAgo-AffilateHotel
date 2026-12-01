@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DISCOUNTAGO">
-  <rect width="64" height="64" rx="14" fill="#f97316"/>
+  <rect width="64" height="64" rx="14" fill="#d97706"/>
   <path d="M18 40V26l14-8 14 8v14" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
   <path d="M26 40v-9h12v9" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
 </svg>

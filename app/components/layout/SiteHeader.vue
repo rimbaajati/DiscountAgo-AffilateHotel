@@ -69,10 +69,10 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 <template>
   <header
     class="sticky top-0 z-50 transition-[background-color,box-shadow,height] duration-200"
-    :class="scrolled ? 'bg-white shadow-card' : 'bg-transparent'"
+    :class="scrolled || menuOpen ? 'bg-white shadow-card' : 'bg-transparent'"
   >
     <div
-      class="mx-auto flex max-w-[1320px] items-center justify-between px-4 transition-[height] duration-200 lg:px-6"
+      class="mx-auto flex max-w-[1320px] items-center justify-between gap-3 px-4 transition-[height] duration-200 lg:px-6"
       :class="scrolled ? 'h-14' : 'h-16'"
     >
       <a
@@ -82,13 +82,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       >
         <span
           class="flex size-8 shrink-0 items-center justify-center rounded-md"
-          :class="scrolled ? 'bg-accent text-white' : 'bg-white text-navy'"
+          :class="scrolled || menuOpen ? 'bg-accent text-white' : 'bg-white text-navy'"
         >
           <AppIcon name="hotel" :size="19" />
         </span>
         <span
           class="t-body truncate font-bold tracking-[0.14em] uppercase"
-          :class="scrolled ? 'text-ink' : 'text-white'"
+          :class="scrolled || menuOpen ? 'text-ink' : 'text-white'"
         >
           {{ appConfig.site.wordmark }}
         </span>
@@ -118,21 +118,23 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         </a>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <AffiliateLink
-          :href="href"
-          label="Cari Hotel"
-          placement="hero"
-          size="sm"
-          :variant="scrolled ? 'primary' : 'light'"
-          :external-icon="false"
-          class="hidden md:inline-flex"
-        />
+      <div class="flex shrink-0 items-center gap-2">
+        <div class="hidden md:inline-flex">
+          <AffiliateLink
+            :href="href"
+            label="Pesan di Agoda"
+            placement="hero"
+            size="sm"
+            pill
+            :variant="scrolled ? 'primary' : 'light'"
+            :external-icon="false"
+          />
+        </div>
         <button
           ref="menuButton"
           type="button"
           class="flex size-11 items-center justify-center rounded-md md:hidden"
-          :class="scrolled ? 'text-ink' : 'text-white'"
+          :class="scrolled || menuOpen ? 'text-ink' : 'text-white'"
           :aria-expanded="menuOpen"
           aria-controls="menu-mobile"
           :aria-label="menuOpen ? 'Tutup menu' : 'Buka menu'"
@@ -168,7 +170,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
         </a>
       </nav>
       <div class="mt-4 px-4">
-        <AffiliateLink :href="href" label="Cari Hotel" placement="hero" block />
+        <AffiliateLink :href="href" label="Pesan di Agoda" placement="hero" pill block />
       </div>
       <div class="mt-auto p-4">
         <AffiliateDisclosure />
