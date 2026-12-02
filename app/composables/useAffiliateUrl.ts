@@ -8,6 +8,7 @@ import type { Destination, PromoConfig } from '~/types'
 export function useAffiliateUrl() {
   const appConfig = useAppConfig()
   const promo = appConfig.promo as PromoConfig & { cityParam?: string }
+  const flightPromo = (appConfig.flightPromo ?? promo) as { code: string; baseUrl?: string }
 
   function buildAffiliateUrl(destination?: (Destination & { cityId?: string }) | null): string {
     try {
@@ -22,5 +23,5 @@ export function useAffiliateUrl() {
     }
   }
 
-  return { buildAffiliateUrl, promo }
+  return { buildAffiliateUrl, promo, flightPromo }
 }

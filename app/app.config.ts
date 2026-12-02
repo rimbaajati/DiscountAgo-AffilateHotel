@@ -16,6 +16,11 @@ export default defineAppConfig({
     cityParam: '',
   },
 
+  flightPromo: {
+    code: 'TOURSWITHAGO',
+    baseUrl: 'https://www.agoda.com/id-id/?ds=XlTJhp3rLyriinow#flights',
+  },
+
   promoBar: {
     enabled: true,
     prefix: 'Kode promo',

@@ -3,13 +3,40 @@ import type { FlightRoute } from '~/types'
 
 const props = defineProps<{ route: FlightRoute }>()
 
-const { promo } = useAffiliateUrl()
-const { trackAffiliateClick } = useTrack()
+const { promo, flightPromo } = useAffiliateUrl()
+const { trackAffiliateClick, trackPromoCopy } = useTrack()
 
-const href = computed(() => promo.baseUrl)
+const copied = ref(false)
+let copyTimeout: ReturnType<typeof setTimeout> | undefined
+
+onBeforeUnmount(() => clearTimeout(copyTimeout))
+
+const flightCode = computed(() => flightPromo.code)
+const href = computed(() => flightPromo.baseUrl || promo.baseUrl)
 const routeTitle = computed(() => `${props.route.origin} ke ${props.route.destination}`)
 
+async function copyFlightCode() {
+  try {
+    await navigator.clipboard.writeText(flightCode.value)
+  } catch {
+    const el = document.createElement('textarea')
+    el.value = flightCode.value
+    el.setAttribute('readonly', '')
+    el.style.position = 'absolute'
+    el.style.left = '-9999px'
+    document.body.appendChild(el)
+    el.select()
+    document.execCommand('copy')
+    document.body.removeChild(el)
+  }
+  copied.value = true
+  trackPromoCopy(flightCode.value, 'kartu')
+  clearTimeout(copyTimeout)
+  copyTimeout = setTimeout(() => (copied.value = false), 3000)
+}
+
 function onBookClick() {
+  void copyFlightCode()
   trackAffiliateClick('kartu', props.route.slug, 'Pesan tiket pesawat ' + routeTitle.value)
 }
 </script>
@@ -40,13 +67,22 @@ function onBookClick() {
       <p class="mt-1 text-[13px] text-ink-muted">{{ route.subtitle }}</p>
 
       <div
-        class="mt-auto flex flex-col items-stretch gap-2.5 pt-4 sm:flex-row sm:items-end sm:justify-between sm:gap-3"
+        class="mt-auto flex flex-col items-stretch gap-2.5 pt-4 sm:flex-row sm:items-end sm:justify-between sm:gap-2"
       >
         <div class="min-w-0">
-          <span class="block text-[11px] font-medium text-ink-muted">Cek tarif tiket</span>
-          <span class="block truncate text-[14px] font-bold text-[#c2410c]">
-            Promo {{ promo.code }}
+          <span class="block text-[11px] font-medium text-ink-muted">
+            {{ copied ? 'Tinggal tempel di Agoda' : 'Kode promo tiket' }}
           </span>
+          <button
+            type="button"
+            class="inline-flex max-w-full items-center gap-1.5 text-[14px] font-bold tracking-wide transition-colors hover:underline"
+            :class="copied ? 'text-success' : 'text-[#c2410c]'"
+            :aria-label="'Salin kode promo ' + flightCode"
+            @click="copyFlightCode"
+          >
+            <span>{{ copied ? 'Tersalin!' : flightCode }}</span>
+            <AppIcon :name="copied ? 'check' : 'copy'" :size="13" class="shrink-0" />
+          </button>
         </div>
 
         <a
@@ -54,7 +90,7 @@ function onBookClick() {
           target="_blank"
           rel="sponsored noopener noreferrer"
           :aria-label="'Pesan tiket pesawat ' + routeTitle + ' di situs mitra'"
-          class="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-pill bg-[#4B9892] px-4 text-[14px] font-bold text-white transition-colors duration-150 hover:bg-[#9a3412] active:bg-[#7c2d12] sm:w-auto sm:px-5"
+          class="inline-flex min-h-11 w-full shrink-0 items-center justify-center rounded-pill bg-[#4B9892] px-4 text-[13.5px] font-bold whitespace-nowrap text-white transition-colors duration-150 hover:bg-[#9a3412] active:bg-[#7c2d12] sm:w-auto sm:px-4"
           @click="onBookClick"
         >
           Pesan Sekarang
